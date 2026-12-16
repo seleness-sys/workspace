@@ -1,0 +1,625 @@
+ㅍ<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>타이밍메시지 제안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#16181d;--ink2:#4b5160;--mute:#8a909c;--line:#e6e8ec;--soft:#f4f5f7;--blue:#2d6cdf;--yel:#ffe14d;--yelsoft:#fff6c2;--red:#d93b3b;--green:#1f9d61;--frame:#1c1d22}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--frame);font-family:"Pretendard Variable",Pretendard,sans-serif;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+#topbar{position:fixed;top:0;left:0;right:0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#9aa0ab;font-size:11px;z-index:10}
+#topbar button{background:#2c2e35;color:#cfd3da;border:0;border-radius:4px;padding:3px 8px;font:inherit;cursor:pointer;margin-right:4px}
+#stage{position:absolute;top:30px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;background:#fff;padding:56px 64px 48px;display:none;overflow:hidden}
+.slide.active{display:block}
+.slide.cover{background:#15161a;color:#fff}
+.pg{position:absolute;right:28px;bottom:18px;font-size:11px;color:var(--mute)}
+.chips{position:absolute;top:22px;right:28px;display:flex;gap:6px}
+.chips span{font-size:11px;font-weight:600;padding:4px 10px;border-radius:12px;border:1px solid var(--line);color:var(--mute)}
+.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:10px}
+.s-title{font-size:34px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.hl{background:linear-gradient(transparent 55%,var(--yel) 55%)}
+.sub{font-size:16px;color:var(--ink2);margin-top:10px;line-height:1.55}
+.bar{position:absolute;left:64px;right:64px;bottom:52px;background:var(--ink);color:#fff;border-radius:10px;padding:16px 22px;font-size:17px;font-weight:700}
+.bar b{color:var(--yel)}
+.src{position:absolute;left:64px;bottom:20px;font-size:11px;color:var(--mute)}
+/* rows */
+.rows{margin-top:34px;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:120px 400px 1fr;align-items:center;background:var(--soft);border-radius:10px;padding:15px 20px}
+.row.y{background:var(--yelsoft)}
+.row .k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--blue)}
+.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;align-items:center;justify-content:center;font-weight:700}
+.row .t{font-size:19px;font-weight:800}
+.row .d{font-size:13.5px;color:var(--ink2)}
+/* cards */
+.grid{display:grid;gap:16px;margin-top:30px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--soft);border-radius:12px;padding:20px}
+.card.y{background:var(--yelsoft)}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;background:#fff;color:var(--ink2);margin-bottom:10px}
+.card h4{font-size:19px;font-weight:800;margin-bottom:4px}
+.card .meta{font-size:12.5px;color:var(--mute);margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:9px 0;font-size:13.5px;color:var(--ink2)}
+.kv b{font-size:17px;color:var(--ink)}
+.up{color:var(--green);font-weight:700}.dn{color:var(--red);font-weight:700}
+.card p{font-size:13.5px;color:var(--ink2);line-height:1.55}
+/* big stats */
+.stat{border-top:2px solid var(--ink);padding-top:14px}
+.stat .big{font-size:58px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat .lb{font-size:15px;font-weight:700;margin-top:10px}
+.stat .ds{font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.5}
+.dark{background:var(--ink);color:#fff;border-radius:12px;padding:22px}
+.dark .s{font-size:12px;color:#9aa0ab;margin-bottom:6px}
+.dark p{font-size:17px;font-weight:700;line-height:1.5}
+.dark b{color:var(--yel)}
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:13.5px}
+th{text-align:left;font-weight:700;color:var(--ink2);font-size:12.5px;padding:9px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr.tot td{background:var(--soft);font-weight:700}
+td.r,th.r{text-align:right}
+td.hi{background:var(--yelsoft);font-weight:700}
+.small table{font-size:12px}.small td{padding:7px 8px}
+/* states flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.st{border-radius:12px;padding:18px;background:var(--soft);position:relative}
+.st .n{font-size:13px;font-weight:700;color:var(--blue)}
+.st h4{font-size:22px;font-weight:800;margin:6px 0 2px}
+.st .who{font-size:13px;color:var(--ink2);margin-bottom:14px}
+.st .q{font-size:15px;font-weight:700;background:#fff;border-radius:8px;padding:10px 12px;line-height:1.45}
+.st .sg{margin-top:14px;font-size:14px;font-size:12.5px;line-height:1.5}
+.st .sg .lb{display:block;font-size:11.5px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.st .sg div.i{padding:3px 0;border-bottom:1px dashed #d9dce2;display:flex;justify-content:space-between;gap:6px}
+.st .sg div.i span{color:var(--mute);white-space:nowrap}
+.trysig{margin-top:16px;border:1px dashed #c9cdd4;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trysig .tl{font-size:13px;font-weight:700;color:var(--mute);margin-right:6px}
+.trysig .ti{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:13px;display:flex;flex-direction:column;line-height:1.35}
+.trysig .ti span{font-size:11.5px;color:var(--blue);font-weight:700}
+.sigt{margin-top:22px}
+.sigt th{font-size:15px;vertical-align:bottom}
+.sigt th span{font-size:12.5px;font-weight:500;color:var(--mute)}
+.sigt td{font-size:14.5px;line-height:1.5;vertical-align:top;padding-top:11px;padding-bottom:11px}
+.sigt tr.try td{color:var(--mute);background:#fafbfc;border-top:1.5px dashed #c9cdd4}
+.sm{display:grid;grid-template-columns:140px repeat(4,1fr);column-gap:12px;margin-top:14px}
+.sm .hd{background:var(--soft);border-radius:12px 12px 0 0;padding:10px 14px 6px}
+.sm .hd span{display:block;font-size:12.5px;font-weight:700;color:var(--blue)}
+.sm .hd b{font-size:19px;font-weight:800}
+.sm .rl{font-size:14px;font-weight:700;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #e6e8ec;padding:6px 0}
+.sm .rl small{font-size:11.5px;font-weight:500;color:var(--mute)}
+.sm .rl.try{color:var(--mute);border-top:1.5px dashed #c9cdd4}
+.sm .c{background:var(--soft);padding:3px 10px;display:flex;flex-wrap:wrap;gap:3px;align-content:center;min-height:32px}
+.sm .c.tc{border-radius:0 0 12px 12px;padding-bottom:9px;margin-top:4px;border-top:1.5px dashed #c9cdd4;padding-top:7px}
+.sm .p{background:#fff;border-radius:7px;padding:3px 8px;font-size:13px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.04);}
+.sm .p.t{background:transparent;border:1px dashed #c4c8cf;color:var(--mute);font-weight:500;box-shadow:none}
+.sm em{font-style:normal;font-size:12px;font-weight:700;color:var(--blue);margin-left:3px}
+.smnote{margin-top:10px;font-size:13px;color:var(--ink2)}
+.smnote b{display:inline-block;background:var(--soft);border-radius:6px;padding:3px 8px;margin-right:8px;font-size:12.5px}
+.sm .p.dorm{background:#fff4f4;border:1px solid #f3b8b8;color:#b42318}
+.sm .p.dorm em{color:#b42318}
+.sm .lg{display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff4f4;border:1px solid #f3b8b8;vertical-align:-1px;margin:0 3px}
+.sm i{font-style:normal;font-size:9px;margin-right:4px;vertical-align:1px}
+.sm i.dn{color:#e5484d}.sm i.up{color:var(--blue)}
+.s6 td,.s6 th{font-size:15px}
+.s6 tr.hi2 td{background:#fff8d6}
+.s6 tr.tot td{background:#f4f5f7;color:var(--ink2)}
+.bcard{background:var(--soft);border-radius:12px;padding:12px 14px}
+.bcard .bh{font-size:14px;font-weight:800;color:var(--blue);margin-bottom:4px}
+.bcard.dormc .bh{color:#b42318}.bcard.dormc{background:#fff4f4}
+.bt{width:100%;border-collapse:collapse;margin:0}
+.bt td{font-size:12.5px;padding:3.5px 4px;border-bottom:1px solid #e3e5e9;background:transparent}
+.bt td.sc{color:var(--mute);width:72px;font-size:11.5px}
+.bt td.r{text-align:right;font-weight:700;color:var(--blue);width:48px}
+.bcard.dormc td.r{color:#b42318}
+.bt .star{color:#e0a100;font-size:11px}
+.dn2{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.back{margin-left:12px;font-size:12px;color:var(--mute);cursor:pointer;text-decoration:underline}
+.golink{cursor:pointer}.golink:hover{outline:2px solid var(--blue);outline-offset:2px}
+.apxbtn{display:inline-block;margin-left:10px;font-size:13px;font-weight:700;color:var(--blue);cursor:pointer;border:1px solid var(--blue);border-radius:14px;padding:3px 10px;vertical-align:middle}
+.st .pool{font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.5}
+/* phone */
+.phone{color:var(--ink);width:290px;height:560px;border:10px solid #111;border-radius:40px;background:#f2f3f5;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.phone .sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:11px;font-weight:700}
+.phone .hd{background:#fff;padding:10px 14px;font-size:14px;font-weight:800;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.phone .hd .av{width:26px;height:26px;border-radius:8px;background:var(--yel);display:flex;align-items:center;justify-content:center;font-size:11px}
+.bub{margin:12px 12px 0;background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.55;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.bub .tt{font-size:11px;color:var(--mute);margin-bottom:6px}
+.bub .why{font-weight:800;font-size:14px;margin-bottom:8px;line-height:1.4}
+.bub .fr{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:8px;padding:10px;margin:8px 0}
+.bub .fr .c{font-size:22px;font-weight:800}
+.bub .draft{border:1px dashed #c9cdd4;border-radius:8px;padding:9px;color:var(--ink2);font-size:12px;margin-top:6px}
+.bub .btns{display:flex;gap:6px;margin-top:10px}
+.bub .btns span{flex:1;text-align:center;padding:8px 0;border-radius:6px;font-weight:700;font-size:12px;background:var(--soft)}
+.bub .btns span.p{background:var(--yel)}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:14px 16px}
+.step .ix{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.step h5{font-size:16px;font-weight:800;margin-bottom:3px}
+.step p{font-size:13px;color:var(--ink2);line-height:1.5}
+/* proposal mini cards */
+.pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column}
+.pc .dir{font-size:12px;font-weight:700;color:var(--blue)}
+.pc .shop{font-size:15px;font-weight:800;margin:4px 0 10px}
+.pc .msg{font-size:13px;line-height:1.6;background:var(--soft);border-radius:8px;padding:11px;flex:1}
+.pc .ft{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.pc .ft b{color:var(--ink)}
+.pc .ev{font-size:11.5px;color:var(--mute);margin-top:6px}
+/* misc */
+.note{font-size:12.5px;color:var(--ink2);margin-top:14px;line-height:1.6}
+.note li{margin-left:16px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:9px;background:var(--soft);color:var(--ink2)}
+.pill.ok{background:#e3f5ec;color:var(--green)}.pill.no{background:#fde8e8;color:var(--red)}.pill.wait{background:var(--yelsoft);color:#8a6d00}
+.barcell{display:flex;align-items:center;gap:8px}
+.barcell i{display:block;height:10px;border-radius:3px;background:var(--blue)}
+.barcell i.g{background:#c3c8d0}
+.cover .ln{width:46px;height:4px;background:var(--yel);margin-bottom:22px}
+.cover .ey{font-size:14px;font-weight:700;color:#9aa0ab;letter-spacing:.04em}
+.cover h1{font-size:72px;font-weight:800;letter-spacing:-.03em;margin:4px 0 22px;line-height:1.2}
+.cover .sub1{font-size:30px;font-weight:700;color:#fff;margin-top:20px;letter-spacing:-.02em}
+.cover .cs{font-size:19px;color:#c9cdd4;line-height:1.6}
+.cover .tags{display:flex;gap:8px;margin-top:30px}
+.cover .tags span{border:1px solid #3a3d45;border-radius:16px;padding:6px 14px;font-size:13px;color:#dfe2e7}
+.cover .tags span b{color:var(--yel)}
+
+/* kakaotalk chat mock (파트너센터 성과 리포트 형식) */
+.kt{background:#f6eec4;height:100%;display:flex;flex-direction:column;font-size:11px}
+.kt .ksb{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;font-weight:700}
+.kt .khd{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 8px}
+.kt .khd .pillb{background:rgba(120,110,60,.25);border-radius:14px;padding:4px 10px;font-weight:700;font-size:11px}
+.kt .khd .tl{font-weight:800;font-size:11.5px;color:#7d7550;text-align:center;line-height:1.3}
+.kt .khd .tl i{font-style:normal;font-weight:500;font-size:9.5px;display:block}
+.kt .kmsg{display:flex;gap:6px;padding:0 8px}
+.kt .kav{flex:none;width:28px;height:28px;border-radius:10px;background:#ffe14d;font-size:5.5px;font-weight:800;line-height:1.05;display:flex;align-items:center;justify-content:center;text-align:center}
+.kt .kname{font-size:10px;color:#6f6a50;margin:2px 0 4px}
+.kt .kcard{background:#fff;border-radius:12px;overflow:hidden;width:205px}
+.kt .ktop{background:#e7f0fd;padding:12px 12px 10px;position:relative;height:84px}
+.kt .ktop b{font-size:14.5px;font-weight:800;line-height:1.3;display:block}
+.kt .kico{position:absolute;right:12px;bottom:10px;width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#5ac8fa,#2f8cf0);display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:7px 6px}
+.kt .kico span{width:4px;background:#fff;border-radius:1px}
+.kt .kbody{padding:10px 11px 11px;color:#555;line-height:1.5;font-size:10.5px}
+.kt .kbody .h{color:#222;font-size:11.5px;margin-bottom:4px}
+.kt .kbody .gap{height:7px}
+.kt .kbody .ft{color:#999;font-size:9.5px}
+.kt .kbtn{background:#f1f1f1;border-radius:6px;text-align:center;padding:7px 0;color:#222;font-size:11px;margin-top:8px}
+.kt .kdraft{border:1px solid #e3e3e3;border-radius:8px;padding:8px 9px;margin-top:6px;background:#fafafa;color:#333;font-size:10px;line-height:1.45}
+.kt .kdraft .lb{font-size:8.5px;color:#999;margin-bottom:3px}
+.kt .kdraft b{font-size:10.5px;color:#111}
+.kt .kbtn.go{background:#fee500;font-weight:800;margin-top:7px}
+.kt .kbtn.sub{margin-top:4px;padding:5px 0;color:#666;font-size:10px}
+.kt .ktime{align-self:flex-end;font-size:9px;color:#7d7550;margin-left:2px}
+</style>
+</head>
+<body>
+<div id="topbar"><div><button onclick="go(cur-1)">‹ 이전</button><button onclick="go(cur+1)">다음 ›</button></div><div>← → 넘기기 · F 전체화면</div></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 표지 -->
+<section class="slide cover" data-ch="">
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:40px;margin-top:40px">
+    <div style="padding-top:60px">
+      <div class="ln"></div>
+      <div class="ey">PROPOSAL</div>
+      <div class="sub1">보낼 때를 알려 주는</div>
+      <h1><span style="color:var(--yel)">타이밍메시지</span></h1>
+      <div class="cs">가게에 변화가 생긴 걸, 사장님보다 카카오가 먼저 안다.<br>사장님은 제안받은 메시지를 보내기만 하면 된다</div>    </div>
+    <div class="phone" style="border-color:#000;padding:0"><div class="kt">
+        <div class="ksb"><span>10:51</span><span>5G ▮</span></div>
+        <div class="khd"><span class="pillb">‹</span><span class="tl">카카오비즈니스 파트너센터</span><span class="pillb">⌕ ☰</span></div>
+        <div class="kmsg"><div class="kav">kakao<br>business<br>partner</div><div>
+          <div class="kname">카카오비즈니스 파트너센터</div>
+          <div style="display:flex;align-items:flex-end"><div class="kcard">
+            <div class="ktop" style="height:72px"><b>새 친구 360명에게<br>아직 한 번도 못 보냈어요</b><div class="kico" style="background:#fee500;font-size:15px;align-items:center;padding:0">⛳</div></div>
+            <div class="kbody"><div class="h">[안내] 오션힐스영천CC</div><div>예약 알림톡을 받고 채널을 추가한 손님이 두 달 새 360명 늘었어요. 시즌 시작 전에 인사해 보세요.</div>
+              <div class="kdraft"><div class="lb">보낼 메시지 미리보기</div><b>⛳ 친구에게만 드리는 시즌 그린피</b><br>채널 친구 전용 주중 그린피 할인을 준비했어요. 지금 예약하고 받아 가세요.</div>
+              <div class="kbtn go">360명에게 바로 보내기 · 약 5천 원</div>
+              <div class="kbtn sub">문구 고치기</div></div>
+          </div></div>
+        </div></div>
+      </div></div>
+  </div>
+  <div class="pg">1</div>
+</section>
+
+<!-- 2 결론 먼저 -->
+<section class="slide" data-ch="0">
+  <div class="eyebrow">결론 먼저</div>
+  <div class="s-title">사장님이 놓치는 순간을 <span class="hl">카카오가 먼저 찾아 알려 준다</span></div>
+  <div class="rows">
+    <div class="row"><div class="k"><span class="num">1</span>왜</div><div class="t">사장님은 가게가 변하는 순간에 대응하지 못한다</div><div class="d">손님이 줄 때 광고도 같이 줄이고, 늘 때는 붙잡지 못함</div></div>
+    <div class="row"><div class="k"><span class="num">2</span>언제</div><div class="t">카카오는 그 순간을 다양한 신호로 찾을 수 있다</div><div class="d">알림톡이나 친구 수가 변하거나, 광고 보내는 횟수가 줄어든 가게는 그 뒤 광고가 크게 달라짐</div></div>
+    <div class="row"><div class="k"><span class="num">3</span>어떻게</div><div class="t">보낼 메시지를 사장님에게 제안한다</div><div class="d">사장님은 초안을 보고 승인만 하면 됨</div></div>
+    <div class="row"><div class="k"><span class="num">4</span>얼마</div><div class="t">1년에 382억이 걸려 있다</div><div class="d">10%만 움직여도 38억</div></div>
+    <div class="row"><div class="k"><span class="num">5</span>검증</div><div class="t">사장님이 실제로 보내는지는 파일럿으로 확인한다</div><div class="d">일부 가게는 제안하지 않고 남겨 두고, 제안한 가게와 매출을 비교</div></div>
+  </div>
+  <div class="bar">제안은 해 봐야 안다. <b>제안 비용은 알림 한 통</b>이라, 신호가 뜨면 일단 제안하고 결과로 판단한다</div>
+  <div class="pg">2</div>
+</section>
+
+<!-- 3 왜: 사례 -->
+<section class="slide" data-ch="1">
+  <div class="chips"><span class="on">1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">실제로 있었던 일</div>
+  <div class="s-title">가게가 변한 뒤, 광고는 <span class="hl">따라 줄거나 아예 시작되지 않았다</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 2.15fr;gap:14px;margin-top:28px;align-items:stretch">
+    <div class="card" style="padding:16px">
+      <span class="tag">기준 달 25-07 · 줄어든 가게</span>
+      <h4>홍대 피부과</h4><div class="meta">쁨글로벌의원홍대</div>
+      <div class="kv">예약 완료 알림톡 (5·6월)<span class="dn">-64%</span></div>
+      <div class="kv">24년 <b>27,186건</b></div><div class="kv">25년 <b>9,855건</b></div>
+      <div class="kv">광고 (전 1년, 후 1년)<span class="dn">-95%</span></div>
+      <div class="kv">1,146만 원에서 <b>62만 원</b></div>
+    </div>
+    <div class="card" style="padding:16px">
+      <span class="tag">기준 달 24-10 · 늘어난 가게</span>
+      <h4>숙박 브랜드</h4><div class="meta">어반스테이</div>
+      <div class="kv">예약 완료 알림톡 (8·9월)<span class="up">+769%</span></div>
+      <div class="kv">23년 <b>5,775건</b></div><div class="kv">24년 <b>50,169건</b></div>
+      <div class="kv">광고 (전 1년, 후 1년)<span class="up">+798%</span></div>
+      <div class="kv">295만 원에서 <b>2,649만 원</b></div>
+    </div>
+    <div style="border:2px solid var(--ink);border-radius:14px;padding:12px;position:relative">
+      <div style="font-size:12.5px;font-weight:800;margin:0 0 10px 4px">같은 그룹 · 같은 달(25-07) 예약 알림톡 새로 시작</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="card" style="padding:16px">
+      <span class="tag">알아서 움직임</span>
+      <h4>포항 골프장</h4><div class="meta">오션힐스포항CC</div>
+      <div class="kv">예약 완료 알림톡 (5·6월)<span class="up">새로 시작</span></div>
+      <div class="kv">24년 <b>0건</b></div><div class="kv">25년 <b>20,762건</b></div>
+      <div class="kv">광고 (전 1년, 후 1년)<span class="up">새로 시작</span></div>
+      <div class="kv">0원에서 <b>176만 원</b></div><div class="kv">광고 보낸 달<b>12개월</b></div>
+    </div>
+        <div class="card y" style="padding:16px">
+      <span class="tag">아직 안 움직임 · 제안 대상</span>
+      <h4>영천 골프장</h4><div class="meta">오션힐스영천CC</div>
+      <div class="kv">예약 완료 알림톡 (5·6월)<span class="up">새로 시작</span></div>
+      <div class="kv">24년 <b>0건</b></div><div class="kv">25년 <b>12,440건</b></div>
+      <div class="kv">광고 (전 1년, 후 1년)<span class="dn">변화 없음</span></div>
+      <div class="kv">0원에서 <b class="dn">0원</b></div><div class="kv">광고 보낸 달<b>0개월</b></div>
+    </div>
+      </div>
+    </div>
+  </div>
+  <div class="bar">포항은 알아서 시작했고 영천은 아직이다. <b>영천 같은 가게에 그 타이밍에 말을 거는 것</b>이 타이밍메시지</div>
+  <div class="src">알림톡: 기준 달 직전 2개월 vs 작년 같은 2개월 · 광고: 카비센 채널메시지 유상, 기준 달 전 1년 vs 후 1년 · 13곳 전체는 부록 A</div>
+  <div class="pg">3</div>
+</section>
+
+<!-- 4 왜: 네 가지 순간 -->
+<section class="slide" data-ch="1">
+  <div class="chips"><span class="on">1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">놓치는 순간</div>
+  <div class="s-title">놓치는 순간은 <span class="hl">네 가지</span>, 가게 상태마다 다르다</div>
+  <div class="flow">
+    <div class="st"><div class="n">1 지키기</div><h4>줄어들 때</h4><div class="who">지금 보내는 가게</div><div class="q">장사가 꺾이면 광고부터 줄인다. 줄이기 전에 붙잡는다</div><div class="pool">보내는 중 42,891채널<br>연 752억</div></div>
+    <div class="st"><div class="n">2 늘리기</div><h4>늘어날 때</h4><div class="who">지금 보내는 가게</div><div class="q">손님이 늘어난 순간, 다음에도 오게 더 보낸다</div><div class="pool">보내는 중 42,891채널<br>(지키기와 같은 판)</div></div>
+    <div class="st"><div class="n">3 깨우기</div><h4>멈췄을 때</h4><div class="who">보낸 적 있고 지금은 쉬는 가게</div><div class="q">다시 보낼 이유가 생긴 순간을 알려 준다</div><div class="pool">쉬는 중·멈춤 157,816채널<br>멈추기 전 연 55억</div></div>
+    <div class="st"><div class="n">4 틔우기</div><h4>처음 시작할 때</h4><div class="who">한 번도 안 보낸 가게</div><div class="q">가게를 새로 열거나 손님이 모이기 시작한 순간, 첫 메시지를 권한다</div><div class="pool">안 보냄 147.4만채널<br>그중 알림톡 발송 13.3만</div></div>
+  </div>
+  <div class="bar">공통점: 사장님은 <b>지금이 보낼 때인지 모른다</b>. 카카오는 데이터로 그 순간을 볼 수 있다</div>
+  <div class="src">26-10 기준, 카비센 채널메시지. 보내는 중 = 최근 2개월 안에 보냄, 쉬는 중 = 2개월에서 5개월 안 보냄, 멈춤 = 6개월 이상. 모먼트 병행 3,005채널 제외</div>
+  <div class="pg">4</div>
+</section>
+
+<!-- 5 언제: 상태별 신호 -->
+<section class="slide" data-ch="2">
+  <div class="chips"><span>1 왜</span><span class="on">2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">언제 · 상태별 신호</div>
+  <div class="s-title">가게 상태마다 <span class="hl">먼저 보이는 신호</span>가 다르다<span class="apxbtn" onclick="goApx(0)">전체 신호 보기 →</span></div>
+  <div class="sm"><div></div><div class="hd golink" onclick="goApx(0)" title="부록에서 전체 신호 보기"><span>1 지키기</span><b>줄어들 때</b></div><div class="hd golink" onclick="goApx(0)" title="부록에서 전체 신호 보기"><span>2 늘리기</span><b>늘어날 때</b></div><div class="hd golink" onclick="goApx(1)" title="부록에서 전체 신호 보기"><span>3 깨우기</span><b>멈췄을 때</b></div><div class="hd golink" onclick="goApx(1)" title="부록에서 전체 신호 보기"><span>4 틔우기</span><b>처음 시작할 때</b></div><div class="rl">광고 발송</div><div class="c"><span class="p"><i class="dn">▼</i>보내는 횟수 <em>1.76배</em></span><span class="p"><i class="dn">▼</i>한 번에 받는 사람 수 <em>1.70배</em></span></div><div class="c"></div><div class="c"><span class="p">써 놓고 안 보낸 메시지 <em>1.77배</em></span></div><div class="c"></div><div class="rl">친구</div><div class="c"><span class="p"><i class="dn">▼</i>친구추가 수 <em>1.57배</em></span></div><div class="c"><span class="p"><i class="up">▲</i>친구추가 수 <em>1.58배</em></span></div><div class="c"><span class="p dorm"><i class="dn">▼</i>친구추가 수 급감 <em>0.57배</em></span></div><div class="c"><span class="p">친구 30명 넘김 <em>4.41배</em></span><span class="p"><i class="up">▲</i>친구추가 수 <em>2.92배</em></span></div><div class="rl">알림톡</div><div class="c"><span class="p"><i class="dn">▼</i>주문·배송 <em>1.51배</em></span><span class="p"><i class="dn">▼</i>예약 완료 <em>1.20배</em></span></div><div class="c"><span class="p"><i class="up">▲</i>주문·배송 <em>1.43배</em></span><span class="p"><i class="up">▲</i>예약 완료 <em>1.26배</em></span></div><div class="c"><span class="p dorm"><i class="dn">▼</i>주문·배송 급감 <em>0.48배</em></span></div><div class="c"><span class="p">알림톡 새로 시작 <em>3.67배</em></span></div><div class="rl">관리자센터 접속</div><div class="c"><span class="p"><i class="dn">▼</i>접속일 <em>1.47배</em></span></div><div class="c"></div><div class="c"><span class="p"><i class="up">▲</i>접속일 <em>1.41배</em></span><span class="p dorm"><i class="dn">▼</i>접속 끊김 <em>0.49배</em></span></div><div class="c"></div><div class="rl">운영하는 사람</div><div class="c"><span class="p">대행사 빠짐 <em>1.55배</em></span></div><div class="c"></div><div class="c"><span class="p">매니저 새로 들어옴 <em>1.62배</em></span></div><div class="c"><span class="p">같은 사업자 다른 채널 광고 중 <em>1.53배</em></span></div><div class="rl try">새로 시작한 일<small>검증 전, 시도</small></div><div class="c tc"><span class="p t">과세유형 일반에서 간이로</span></div><div class="c tc"><span class="p t">과세유형 간이에서 일반으로</span></div><div class="c tc"><span class="p t">통신판매 신고</span><span class="p t">톡체크아웃 연동</span><span class="p t">쿠폰·소식 처음 발행</span></div><div class="c tc"><span class="p t">개업</span><span class="p t">과세유형 간이에서 일반으로</span><span class="p t">통신판매 신고</span><span class="p t">톡체크아웃 연동</span></div></div>
+  <div class="smnote"><b>따로 볼 신호</b> 외부 운영자가 붙음 (늘리기 1.41배). 여러 채널을 다루는 운영자가 이미 챙기는 가게라, 제안할지는 고민 필요</div>
+  <div class="smnote" style="margin-top:6px"><b style="background:#fff4f4;color:#b42318">휴면 직전 신호</b> 멈춘 가게 중 이 변화가 보이면 다시 보낼 확률이 절반 (0.5배). 놔두면 안 돌아오는 가게라, 다시 시작하게 하는 다른 메시지가 필요</div>
+  <div class="bar" style="margin-top:14px">같은 데이터도 상태에 따라 신호가 달라진다. 친구추가 수가 <b>줄면 지키기, 늘면 늘리기·틔우기</b></div>
+  <div class="src">▼ 감소 ▲ 증가. 배수 = 신호가 뜬 가게가 비슷한 가게보다 그 일(지키기는 광고 줄임, 나머지는 보냄)이 몇 배 더 일어났나. 기준 달 7개 평균, 결과 1년</div>
+  <div class="pg">5</div>
+</section>
+
+<!-- 6 언제: 큰 숫자 -->
+<section class="slide" data-ch="2">
+  <div class="chips"><span>1 왜</span><span class="on">2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">언제 · 처음 보내는 가게(틔우기) 예시</div>
+  <div class="s-title">신호가 뜬 가게는 알아서 시작할 확률이 <span class="hl">3배</span> 높다</div>
+  <div class="sub">알림톡은 보내지만 광고는 한 번도 안 보낸 가게, 친구 30명 이상. 알아서 시작 = 처음 보내고 1년 안에 3개월 이상 이어감</div>
+  <div style="display:grid;grid-template-columns:1fr 330px;gap:28px;margin-top:26px;align-items:stretch">
+    <table class="s6">
+      <thead><tr><th>가게</th><th class="r">가게 수</th><th class="r">알아서 시작</th><th class="r">안 함</th><th style="width:250px">시작한 비율</th></tr></thead>
+      <tbody>
+        <tr><td>신호 없음</td><td class="r">38,572</td><td class="r">316</td><td class="r">38,256</td><td><div class="barcell"><i class="g" style="width:16px"></i>0.8%</div></td></tr>
+        <tr><td>신호 1개</td><td class="r">19,827</td><td class="r">491</td><td class="r">19,336</td><td><div class="barcell"><i style="width:50px"></i>2.5% · 3.0배</div></td></tr>
+        <tr><td>신호 2개 이상</td><td class="r">3,984</td><td class="r">238</td><td class="r">3,746</td><td><div class="barcell"><i style="width:120px"></i>6.0% · 7.3배</div></td></tr>
+        <tr class="hi2"><td><b>신호 있음 (1개 + 2개 이상)</b></td><td class="r"><b>23,811</b></td><td class="r"><b>729</b></td><td class="r"><b>23,082</b></td><td><div class="barcell"><i style="width:62px"></i>3.1%</div></td></tr>
+        <tr class="tot"><td>전체</td><td class="r">62,383</td><td class="r">1,045</td><td class="r">61,338</td><td>1.7%</td></tr>
+      </tbody>
+    </table>
+    <div class="dark" style="display:flex;flex-direction:column;justify-content:center"><div class="s">그래도</div><p>신호가 뜬 23,811곳 중<br>알아서 시작한 곳은 729곳(3%)뿐.<br><br><b>안 한 23,082곳(97%)이<br>제안 대상</b>이다</p></div>
+  </div>
+  <div class="bar" style="margin-top:26px">신호는 "누가 움직일지"를 3배 잘 골라 준다. 그래도 대부분은 <b>누가 알려 주지 않으면 시작하지 않는다</b></div>
+  <div class="src">가게 수는 기준 달 하나당 평균 (기준 달 7개, 24-04부터 25-10까지 분기마다), 결과 1년. 신호 = 친구 30명 넘김, 알림톡 새로 시작, 친구추가 수 증가, 접속 시작·증가, 주문 알림톡 증가. 배수 = 신호 없음 대비. 모먼트 병행·휴업·폐업 제외</div>
+  <div class="pg">6</div>
+</section>
+
+<!-- 7 언제: 겹칠수록 -->
+<section class="slide" data-ch="2">
+  <div class="chips"><span>1 왜</span><span class="on">2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">언제 · 네 방향 모두 같은 구조</div>
+  <div class="s-title">신호가 <span class="hl">겹칠수록</span> 움직이는 가게가 많아진다</div>
+  <table>
+    <thead><tr><th style="width:150px">방향</th><th style="width:250px">움직였다의 뜻 (결과 1년)</th><th>신호 없음</th><th>신호 1개</th><th>신호 2개 이상</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 지키기</b></td><td>광고비가 전 1년보다 줄어듦</td><td><div class="barcell"><i class="g" style="width:74px"></i>37%</div></td><td><div class="barcell"><i style="width:106px"></i>53% · 1.4배</div></td><td class="hi"><div class="barcell"><i style="width:140px"></i>70% · 1.9배 (3개 이상)</div></td></tr>
+      <tr><td><b>2 늘리기</b></td><td>광고비가 30% 이상 늘어남</td><td><div class="barcell"><i class="g" style="width:58px"></i>29%</div></td><td><div class="barcell"><i style="width:82px"></i>41% · 1.4배</div></td><td class="hi"><div class="barcell"><i style="width:98px"></i>49% · 1.7배</div></td></tr>
+      <tr><td><b>3 깨우기</b> 멈춘 지 6개월+</td><td>다시 유상으로 보냄</td><td><div class="barcell"><i class="g" style="width:28px"></i>14%</div></td><td><div class="barcell"><i style="width:50px"></i>25% · 1.8배</div></td><td class="hi"><div class="barcell"><i style="width:64px"></i>32% · 2.3배</div></td></tr>
+      <tr><td><b>3 깨우기</b> 쉰 지 2에서 5개월</td><td>다시 유상으로 보냄</td><td><div class="barcell"><i class="g" style="width:88px"></i>44%</div></td><td><div class="barcell"><i style="width:110px"></i>55% · 1.2배</div></td><td class="hi"><div class="barcell"><i style="width:124px"></i>62% · 1.4배</div></td></tr>
+      <tr><td><b>4 틔우기</b></td><td>처음 보내고 3개월 이상 이어감</td><td><div class="barcell"><i class="g" style="width:2px"></i>0.8%</div></td><td><div class="barcell"><i style="width:5px"></i>2.5% · 3.0배</div></td><td class="hi"><div class="barcell"><i style="width:12px"></i>6.0% · 7.3배</div></td></tr>
+    </tbody>
+  </table>
+  <ul class="note">
+    <li>배수가 큰 틔우기는 원래 비율이 아주 낮아서 생긴 것. 실제 비율은 늘리기·깨우기가 훨씬 높음</li>
+    <li>쉰 지 얼마 안 된 깨우기는 원래 절반 가까이 저절로 돌아와서 신호가 약함</li>
+  </ul>
+  <div class="bar">신호는 확률이지 확실한 예측이 아니다. <b>통하는지는 보내 보고 판단</b>한다</div>
+  <div class="src">기준 달 7개 평균. 배수 = 신호 없는 가게 대비. 지키기는 신호 11개라 1개에서 2개, 3개 이상으로 구간을 나눔</div>
+  <div class="pg">7</div>
+</section>
+
+<!-- 8 무엇을 -->
+<section class="slide" data-ch="3">
+  <div class="chips"><span>1 왜</span><span>2 언제</span><span class="on">3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">무엇을 · 메시지 재료</div>
+  <div class="s-title">가게가 이미 보내는 <span class="hl">알림톡 문구</span>에 메시지 재료가 있다</div>
+  <table>
+    <thead><tr><th style="width:120px">알림톡 종류</th><th style="width:200px">사례 가게</th><th style="width:270px">실제 문구 (요약)</th><th>여기서 읽히는 것</th><th>보낼 수 있는 메시지</th></tr></thead>
+    <tbody>
+      <tr><td><b>예약 확정</b></td><td>홍대·신사 피부과, 어반스테이, 포항·영천 골프장</td><td>"예약이 확정되었습니다. 예약 일시, 코스/시간"</td><td>예약제 업종, 다시 올 주기와 시즌이 있음</td><td>재예약 안내, 시즌 오픈, 비수기 할인</td></tr>
+      <tr><td><b>포인트 적립</b></td><td>수제버거집, 동네 카페</td><td>"매장에서 P가 적립되었습니다"</td><td>매장 방문형, 단골 관리 의지가 있음</td><td>포인트 두 배 데이, 재방문 쿠폰</td></tr>
+      <tr><td><b>쿠폰 만료</b></td><td>잇더핏, 식스킨, 그릭데이, 레놉티</td><td>"보유하신 쿠폰이 곧 만료될 예정입니다"</td><td>쿠폰을 마케팅에 이미 씀</td><td>정식 혜택 메시지, 신상품 쿠폰</td></tr>
+      <tr><td><b>웨이팅</b></td><td>그라운드시소, 밀화 강남점</td><td>"웨이팅이 접수되었습니다. 내 앞 N팀"</td><td>줄 서는 인기 매장</td><td>한산한 시간 혜택, 신메뉴·새 전시 소식</td></tr>
+    </tbody>
+  </table>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h4 style="font-size:16px">왜 지금</h4><p>신호 숫자. "예약이 작년보다 64% 줄었어요"</p></div>
+    <div class="card"><h4 style="font-size:16px">무엇을</h4><p>알림톡에서 읽은 상품과 손님 관계. "재예약 혜택"</p></div>
+    <div class="card"><h4 style="font-size:16px">누구에게</h4><p>모여 있는 채널 친구. 손님 신호가 있으면 더 좁힘</p></div>
+  </div>
+  <div class="bar">알림톡 대부분이 솔루션 공용 템플릿이라, <b>템플릿만으로 업종과 손님 관계를 자동 분류</b>할 수 있다 (검증 예정)</div>
+  <div class="src">사례 13곳 실제 알림톡 문구. 쿠폰 만료 알림톡은 광고성 알림톡으로 의심되는 사례 포함 (부록 D)</div>
+  <div class="pg">8</div>
+</section>
+
+<!-- 9 누구에게 -->
+<section class="slide" data-ch="3">
+  <div class="chips"><span>1 왜</span><span>2 언제</span><span class="on">3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div style="display:grid;grid-template-columns:330px 1fr;gap:46px;margin-top:-6px">
+    <div style="display:flex;justify-content:center;padding-top:20px">
+      <div class="phone" style="border-color:#000;padding:0"><div class="kt">
+        <div class="ksb"><span>10:51</span><span>5G ▮</span></div>
+        <div class="khd"><span class="pillb">‹ 999+</span><span class="tl">카카오비즈니스 파트너센터<i>챗봇 채팅중</i></span><span class="pillb">⌕ ☰</span></div>
+        <div class="kmsg"><div class="kav">kakao<br>business<br>partner</div><div>
+          <div class="kname">카카오비즈니스 파트너센터</div>
+          <div style="display:flex;align-items:flex-end"><div class="kcard">
+            <div class="ktop"><b>지금이<br>메시지 보낼 타이밍</b><div class="kico"><span style="height:14px"></span><span style="height:8px"></span><span style="height:11px"></span></div></div>
+            <div class="kbody"><div class="h">[안내] 쁨글로벌의원홍대 타이밍 리포트</div><div>예약 알림톡이 작년 이맘때보다 줄었어요.</div><div class="gap"></div><div>📉 예약 완료 알림톡 (5·6월)</div><div>- 올해 : 9,855건</div><div>- 작년 : 27,186건</div><div>👉 작년보다 64% 감소</div><div class="gap"></div><div>채널 친구 20,493명에게 재예약 혜택을 보낼 수 있어요 (약 31만 원)</div>
+              <div class="gap"></div><div class="ft">수신거부 | 홈 &gt; 채널 차단</div>
+              <div class="kbtn">메시지 초안 보기</div></div>
+          </div><span class="ktime">오전<br>10:51</span></div>
+        </div></div>
+        <div style="font-size:9px;color:#9a9270;text-align:center;margin-top:10px">화면 예시 · 숫자는 실제 값</div>
+      </div></div>
+    </div>
+    <div style="padding-top:38px">
+      <div class="eyebrow">누구에게 · 제안은 세 줄</div>
+      <div class="s-title">이미 <span class="hl">모여 있는 친구</span>와<br>그 친구에게 보낼 메시지를 알려 준다</div>
+      <div class="steps" style="margin-top:26px">
+        <div class="step"><div class="ix">1</div><div><h5>왜 지금</h5><p>가게 신호를 사장님 말로. "예약이 64% 줄었어요"</p></div></div>
+        <div class="step"><div class="ix">2</div><div><h5>모여 있는 친구</h5><p>채널 친구 수. 알림톡을 시작하며 새로 생긴 친구도 보여 줌</p></div></div>
+        <div class="step"><div class="ix">3</div><div><h5>보낼 수 있는 메시지 + 비용</h5><p>알림톡 문구로 고른 초안. 사장님이 승인하면 바로 발송</p></div></div>
+      </div>
+      <ul class="note">
+        <li>친구에게 가는 건 채널메시지(광고). 알림톡은 거래 정보만 실을 수 있음</li>
+        <li>친구 수는 가게 단위 합계만 씀. 친구 중 누가 알림톡을 받았는지는 쓰지 않음 (부록 D)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pg">9</div>
+</section>
+
+<!-- 10 화면 예시 4방향 -->
+<section class="slide" data-ch="3">
+  <div class="chips"><span>1 왜</span><span>2 언제</span><span class="on">3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">방향별 제안 예시</div>
+  <div class="s-title">네 방향 모두 <span class="hl">같은 틀</span>로 제안한다</div>
+  <div class="grid g4" style="margin-top:28px">
+    <div class="pc"><div class="dir">1 지키기</div><div class="shop">홍대 피부과</div><div class="msg">"예약 알림톡이 작년 이맘때보다 64% 줄었어요. 채널 친구 2.0만 명에게 재예약 혜택을 보낼 수 있어요"</div><div class="ft"><span>친구 <b>20,493명</b></span><span>약 <b>31만 원</b></span></div><div class="ev">예약 완료 2.7만 건에서 1.0만 건으로</div></div>
+    <div class="pc"><div class="dir">2 늘리기</div><div class="shop">어반스테이</div><div class="msg">"예약이 작년보다 8배 늘었어요. 채널 친구 2.7만 명에게 다음 시즌 예약 안내를 보낼 수 있어요"</div><div class="ft"><span>친구 <b>27,345명</b></span><span>약 <b>41만 원</b></span></div><div class="ev">예약 확정 0.6만 건에서 5.0만 건으로</div></div>
+    <div class="pc"><div class="dir">3 깨우기</div><div class="shop">그릭데이</div><div class="msg">"쿠폰 만료 안내를 13.5만 건 보내셨어요. 채널 친구 2.7만 명에게 신메뉴 쿠폰을 버튼·이미지와 함께 보낼 수 있어요"</div><div class="ft"><span>친구 <b>26,756명</b></span><span>약 <b>40만 원</b></span></div><div class="ev">쿠폰 만료 6.9만 건에서 13.5만 건으로</div></div>
+    <div class="pc"><div class="dir">4 틔우기</div><div class="shop">영천 골프장</div><div class="msg">"골프 예약을 시작하고 두 달 사이 친구가 360명 생겼어요. 시즌 그린피 안내를 보낼 수 있어요. 같은 그룹 포항CC는 매달 보내고 있어요"</div><div class="ft"><span>친구 <b>357명</b></span><span>약 <b>5천 원</b></span></div><div class="ev">예약 완료 알림톡 새로 시작</div></div>
+  </div>
+  <ul class="note">
+    <li>숫자는 사례 가게의 기준 달 직전 실제 값, 문구는 예시. 비용 = 친구 수 × 15원 (텍스트형 기준 예시)</li>
+    <li>영천처럼 친구가 수백 명인 가게는 첫 발송 규모가 작음. 친구를 모으는 장치와 함께 제안해야 함</li>
+  </ul>
+  <div class="bar">"같은 그룹 다른 채널은 보내고 있어요"도 신호다. <b>같은 사업자 신호 1.5배</b>를 문구로 쓴다</div>
+  <div class="pg">10</div>
+</section>
+
+<!-- 11 얼마 -->
+<section class="slide" data-ch="4">
+  <div class="chips"><span>1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span class="on">4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">얼마가 걸려 있나 · 1년</div>
+  <div class="s-title">신호가 가리키는 돈은 <span class="hl">382억</span>, 10%만 움직여도 38억</div>
+  <div style="display:grid;grid-template-columns:1fr 330px;gap:30px">
+    <table>
+      <thead><tr><th>방향</th><th class="r">제안 대상 (기준 달 1번)</th><th class="r">신호가 가리키는 돈</th><th class="r">10%를 움직이면</th><th>그러려면 더 움직여야 하는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 지키기</b></td><td class="r">신호 가게</td><td class="r">53억</td><td class="r">5.3억</td><td>추가 감소의 10%를 막음</td></tr>
+        <tr><td><b>2 늘리기</b></td><td class="r">5,386곳</td><td class="r">192억</td><td class="r">19.2억</td><td>539곳 (지금 4,057곳의 13%)</td></tr>
+        <tr><td><b>3 깨우기</b> 멈춘 지 6개월+</td><td class="r">5,269곳</td><td class="r">10.2억</td><td class="r">1.0억</td><td>527곳 (지금의 29%)</td></tr>
+        <tr><td><b>3 깨우기</b> 쉰 지 2에서 5개월</td><td class="r">2,290곳</td><td class="r">6.5억</td><td class="r">0.7억</td><td>229곳 (지금의 8%)</td></tr>
+        <tr><td><b>4 틔우기</b></td><td class="r">23,082곳</td><td class="r">120억</td><td class="r">12.0억</td><td>2,308곳 (지금 730곳의 3.2배)</td></tr>
+        <tr class="tot"><td>합계</td><td class="r">36,027곳 + 지키기</td><td class="r">382억</td><td class="r">38.2억</td><td></td></tr>
+      </tbody>
+    </table>
+    <div style="padding-top:26px">
+      <div class="stat"><div class="big">50억</div><div class="lb">신호 가게가 이미 저절로 더 만든 돈</div><div class="ds">제안 없이도 비슷한 가게보다 더 쓴 돈 (1년). 신호가 맞는 타이밍이라는 근거. 382억에는 넣지 않음</div></div>
+      <div class="dark" style="margin-top:22px"><div class="s">틔우기는 보수적으로</div><p>10%면 지금의 3.2배가 더 움직여야 하는 수준. <b>신호 2개 이상 3,984곳만 보면 판 20억, 10%면 2억</b></p></div>
+    </div>
+  </div>
+  <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 지키기는 "더 줄인 돈", 나머지는 "안 움직인 가게가 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈". 10%는 가정. 계산 방식은 부록 C</div>
+  <div class="pg">11</div>
+</section>
+
+<!-- 12 기존 과제와 차이 -->
+<section class="slide" data-ch="4">
+  <div class="chips"><span>1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span class="on">4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">기존 과제와의 차이</div>
+  <div class="s-title">필요해 보이는 순간이 아니라 <span class="hl">매출이 움직이는 순간</span>을 먼저 확인했다</div>
+  <table>
+    <thead><tr><th style="width:230px">과제</th><th>무엇에 초점</th><th>보는 신호</th></tr></thead>
+    <tbody>
+      <tr><td class="hi">타이밍메시지 (우리)</td><td class="hi">매출이 움직이는 순간 (지키기·늘리기·깨우기·틔우기)</td><td class="hi">장사 변화, 운영 변화, 돈의 흐름, 손님 행동</td></tr>
+      <tr><td>발송 패턴 검증 (지니)</td><td>사장님이 평소 언제·어떻게 보내는지</td><td>3개월 발송 리듬, 발송 강도</td></tr>
+      <tr><td>파트너 케어 대시보드 (지니)</td><td>오늘 챙겨야 할 사장님</td><td>발송 이력의 공백, 정착 단계</td></tr>
+      <tr><td>발송 시점 제안 덱 (문)</td><td>파트너센터에 들어온 사장님에게 보낼 계기</td><td>쿠폰·소식 발행, 친구 수 도달, 작년 이맘때</td></tr>
+      <tr><td>2027 발송 시점 제안 (메이)</td><td>보낼 콘텐츠가 있는 사장님</td><td>쿠폰·소식·이전 메시지의 유효기간, 시즌</td></tr>
+    </tbody>
+  </table>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h4 style="font-size:16px">이어 붙이는 방식</h4><p>우리 신호로 가게와 시점을 고르고, 콘텐츠가 있으면 문·메이의 카드와 초안을 쓰고, 날짜·톤은 지니 패턴으로 보정</p></div>
+    <div class="card"><h4 style="font-size:16px">모두 아직 모르는 것</h4><p>그때 제안하면 매출이 지켜지거나 늘어나는지. 실제 발송 시험으로만 확인 가능</p></div>
+  </div>
+  <div class="pg">12</div>
+</section>
+
+<!-- 13 실행 -->
+<section class="slide" data-ch="5">
+  <div class="chips"><span>1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span class="on">5 실행</span></div>
+  <div class="eyebrow">실행 계획</div>
+  <div class="s-title">일부는 남겨 두고 보내서, <span class="hl">통하는 신호만 넓힌다</span></div>
+  <div class="grid g2" style="grid-template-columns:1.1fr 1fr;gap:30px">
+    <div>
+      <div class="steps">
+        <div class="step"><div class="ix">1</div><div><h5>신호 가게 고르기</h5><p>검증된 가게 신호로 방향별 대상을 뽑음. 신호가 겹친 가게부터</p></div></div>
+        <div class="step"><div class="ix">2</div><div><h5>일부는 제안하지 않고 남김</h5><p>같은 신호 가게를 나눠 비교군을 둠</p></div></div>
+        <div class="step"><div class="ix">3</div><div><h5>제안 발송</h5><p>왜 지금 + 모여 있는 친구 + 초안. 사장님 승인 후 발송</p></div></div>
+        <div class="step"><div class="ix">4</div><div><h5>비교하고 넓히거나 뺌</h5><p>제안한 가게와 안 한 가게의 발송·매출 비교. 몇 %가 움직이는지 여기서 확인</p></div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px">함께 정할 것</div>
+      <div class="rows" style="margin-top:0">
+        <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">1</span><div><div class="t" style="font-size:15px">어느 방향부터</div><div class="d">돈이 큰 늘리기, 확률 차이가 큰 틔우기, 위험을 막는 지키기</div></div></div>
+        <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">2</span><div><div class="t" style="font-size:15px">신호 데이터 연결</div><div class="d">알림톡 템플릿·발송량, 친구추가 수, 발송·접속 이력</div></div></div>
+        <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">3</span><div><div class="t" style="font-size:15px">제안을 어디에 띄울지</div><div class="d">파트너센터 알림, 사장님 대상 메시지 등</div></div></div>
+        <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">4</span><div><div class="t" style="font-size:15px">문구 생성</div><div class="d">알림톡 종류 4 × 방향 4 = 16개 틀로 시작</div></div></div>
+        <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">5</span><div><div class="t" style="font-size:15px">법무 확인</div><div class="d">알림톡 문구를 메시지 재료로 읽는 내부 활용 범위</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">13</div>
+</section>
+
+<!-- A 사례 13곳 -->
+<section class="slide small" data-ch="">
+  <div class="eyebrow">부록 A · 사례 13곳</div>
+  <div class="s-title" style="font-size:26px">신호가 맞은 곳 7, 틀린 곳 2, 아직 안 움직인 곳 4</div>
+  <table>
+    <thead><tr><th>방향</th><th>가게</th><th>채널 (ID)</th><th>기준 달</th><th>무엇이 변했나 (알림톡, 2개월 vs 작년)</th><th>그 뒤 광고 (전 1년, 후 1년)</th><th>신호</th></tr></thead>
+    <tbody>
+      <tr><td>지키기</td><td>홍대 피부과</td><td>쁨글로벌의원홍대 (250430579)</td><td>25-07</td><td>예약 완료 2.7만에서 1.0만</td><td>1,146만에서 62만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>지키기</td><td>수제버거집</td><td>바스버거 (359077504)</td><td>24-04</td><td>포인트 적립 4.4만에서 1.6만</td><td>221만에서 0</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>지키기</td><td>동네 카페</td><td>몬스터커피 (345237512)</td><td>25-01</td><td>포인트 적립 23.5만에서 0.8만</td><td>186만에서 194만</td><td><span class="pill no">틀림</span></td></tr>
+      <tr><td>지키기</td><td>신사 피부과</td><td>신사상상의원 (163572173)</td><td>24-04</td><td>예약 완료 3.1만에서 1.4만</td><td>1,627만에서 2,589만</td><td><span class="pill no">틀림</span></td></tr>
+      <tr><td>늘리기</td><td>숙박 브랜드</td><td>어반스테이 (353102685)</td><td>24-10</td><td>예약 완료 0.6만에서 5.0만</td><td>295만에서 2,649만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>늘리기</td><td>식단 도시락</td><td>잇더핏 (350903994)</td><td>25-04</td><td>쿠폰·적립금 소멸 0.7만에서 13.1만</td><td>791만에서 1,997만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>늘리기</td><td>피부관리</td><td>식스킨 (413857662)</td><td>25-10</td><td>쿠폰 소멸 139건에서 6.9만</td><td>492만에서 20만</td><td><span class="pill wait">제안 대상</span></td></tr>
+      <tr><td>깨우기</td><td>요거트 카페</td><td>그릭데이 (211865107)</td><td>25-01</td><td>쿠폰 소멸 6.9만에서 13.5만</td><td>0에서 1,026만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>깨우기</td><td>피부관리</td><td>레놉티 (378418168)</td><td>25-04</td><td>쿠폰 소멸 0.3만에서 6.6만</td><td>10만에서 0</td><td><span class="pill wait">제안 대상</span></td></tr>
+      <tr><td>틔우기</td><td>포항 골프장</td><td>오션힐스포항CC (426405431)</td><td>25-07</td><td>예약 완료 새로 시작, 2.1만</td><td>12개월 매달, 176만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>틔우기</td><td>영천 골프장</td><td>오션힐스영천CC (426405536)</td><td>25-07</td><td>예약 완료 새로 시작, 1.2만</td><td>0</td><td><span class="pill wait">제안 대상</span></td></tr>
+      <tr><td>틔우기</td><td>전시 공간</td><td>그라운드시소 (334481154)</td><td>24-04</td><td>웨이팅 0.2만에서 1.4만</td><td>7개월 발송, 483만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>틔우기</td><td>강남 한식당</td><td>밀화 강남점 (287097280)</td><td>25-01</td><td>웨이팅 새로 시작, 0.6만</td><td>0</td><td><span class="pill wait">제안 대상</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">고른 기준: 동네 가게 업종, 전 1년 광고 100만 원에서 3,000만 원, 변화가 큰 순. 대표값이 아니라 실제로 있었던 일. 틀린 2곳: 동네 카페는 포인트 알림톡이 갑자기 끊겨 시스템 변경으로 보임, 신사 피부과는 대행사가 100% 운영. 13곳 모두 26-12-14 기준 영업 중</div>
+  <div class="pg">A</div>
+</section>
+
+<!-- B 신호 목록 -->
+<section class="slide small" data-ch="" id="apxB">
+  <div class="eyebrow">부록 B-1 · 검증된 가게 신호 전체 <a class="back" onclick="go(4)">← 5장으로</a></div>
+  <div class="s-title" style="font-size:26px">지키기·늘리기 신호 전체 (결과 1년 기준)</div>
+  <div class="grid g2" style="gap:24px;margin-top:4px"><div class="bcard"><div class="bh">1 지키기 · 줄어들 때</div><table class="bt"><tbody><tr><td class="sc">광고 발송</td><td>▼ 보내는 횟수</td><td class="r">1.76</td></tr><tr><td class="sc">광고 발송</td><td>▼ 한 번에 받는 사람 수</td><td class="r">1.70</td></tr><tr><td class="sc">톡체크아웃</td><td>▼ 주문 (160곳) <span class=star>★</span></td><td class="r">1.58</td></tr><tr><td class="sc">친구</td><td>▼ 친구추가 수</td><td class="r">1.57</td></tr><tr><td class="sc">운영</td><td>대행사 빠짐</td><td class="r">1.55</td></tr><tr><td class="sc">알림톡</td><td>▼ 주문·배송</td><td class="r">1.51</td></tr><tr><td class="sc">접속</td><td>▼ 접속일</td><td class="r">1.47</td></tr><tr><td class="sc">친구</td><td>▼ 차단 수 (받는 사람이 준 것의 거울) <span class=star>★</span></td><td class="r">1.45</td></tr><tr><td class="sc">광고 반응</td><td>▼ 열람률 <span class=star>★</span></td><td class="r">1.28</td></tr><tr><td class="sc">알림톡</td><td>▼ 구매 진행 <span class=star>★</span></td><td class="r">1.27</td></tr><tr><td class="sc">광고 발송</td><td>무상캐시 끊김 <span class=star>★</span></td><td class="r">1.26</td></tr><tr><td class="sc">알림톡</td><td>▼ 회원가입 <span class=star>★</span></td><td class="r">1.24</td></tr><tr><td class="sc">알림톡</td><td>▼ 쿠폰·포인트 소멸 <span class=star>★</span></td><td class="r">1.24</td></tr><tr><td class="sc">알림톡</td><td>▼ 리뷰 요청 <span class=star>★</span></td><td class="r">1.22</td></tr><tr><td class="sc">광고 반응</td><td>▼ 클릭률 <span class=star>★</span></td><td class="r">1.21</td></tr><tr><td class="sc">알림톡</td><td>▼ 예약 완료</td><td class="r">1.20</td></tr></tbody></table></div><div class="bcard"><div class="bh">2 늘리기 · 늘어날 때</div><table class="bt"><tbody><tr><td class="sc">친구</td><td>▲ 친구추가 수</td><td class="r">1.58</td></tr><tr><td class="sc">톡체크아웃</td><td>▲ 주문 (78곳) <span class=star>★</span></td><td class="r">1.51</td></tr><tr><td class="sc">알림톡</td><td>▲ 주문·배송</td><td class="r">1.43</td></tr><tr><td class="sc">운영</td><td>새 작성자 <span class=star>★</span></td><td class="r">1.39</td></tr><tr><td class="sc">광고 발송</td><td>브랜드메시지 시작 <span class=star>★</span></td><td class="r">1.33</td></tr><tr><td class="sc">운영</td><td>대행사 붙음 <span class=star>★</span></td><td class="r">1.33</td></tr><tr><td class="sc">알림톡</td><td>신청 접수 새로 시작 <span class=star>★</span></td><td class="r">1.32</td></tr><tr><td class="sc">운영</td><td>관리자 추가 <span class=star>★</span></td><td class="r">1.29</td></tr><tr><td class="sc">알림톡</td><td>▲ 예약 완료</td><td class="r">1.26</td></tr><tr><td class="sc">알림톡</td><td>쿠폰 발급 새로 시작 <span class=star>★</span></td><td class="r">1.26</td></tr><tr><td class="sc">알림톡</td><td>회원가입·구매 완료 새로 시작 <span class=star>★</span></td><td class="r">1.25</td></tr><tr><td class="sc">알림톡</td><td>요금 청구 새로 시작 <span class=star>★</span></td><td class="r">1.24</td></tr></tbody></table></div></div>
+  <div class="src">★ = 5장 표에 없는 신호. 배수 = 신호가 뜬 가게가 비슷한 가게보다 그 일(지키기는 광고 줄임, 늘리기는 30% 이상 늘림)이 몇 배 더 일어났나. 남긴 기준: 배수 1.2 이상, 기준 달 7개 중 6개 이상에서 1 초과, 기준 달당 30곳 이상. 알림톡 템플릿 신호는 기존 주문 알림톡 신호를 통제한 뒤 배수. 늘리기에서 보내는 횟수·받는 사람 수·차단 증가는 이미 광고를 늘리는 중이라 뺌. 손님 신호(예약 이용 후 재방문 주기, 쿠폰 미사용 등 7묶음 49개)는 가게를 고르는 조건이 아니라 대상과 문구를 좁히는 재료로 씀</div>
+  <div class="pg">B-1</div>
+</section>
+
+<section class="slide small" data-ch="">
+  <div class="eyebrow">부록 B-2 · 검증된 가게 신호 전체 <a class="back" onclick="go(4)">← 5장으로</a></div>
+  <div class="s-title" style="font-size:26px">깨우기·틔우기 신호 전체 (결과 1년 기준)</div>
+  <div class="grid g2" style="gap:24px;margin-top:4px">
+    <div><div class="bcard"><div class="bh">3 깨우기 · 멈췄을 때</div><table class="bt"><tbody><tr><td class="sc">광고 발송</td><td>써 놓고 안 보낸 메시지</td><td class="r">1.77</td></tr><tr><td class="sc">운영</td><td>매니저 새로 들어옴</td><td class="r">1.62</td></tr><tr><td class="sc">알림톡</td><td>리뷰 요청 새로 시작 <span class=star>★</span></td><td class="r">1.55</td></tr><tr><td class="sc">알림톡</td><td>쿠폰 발급 새로 시작 <span class=star>★</span></td><td class="r">1.49</td></tr><tr><td class="sc">접속</td><td>▲ 접속일</td><td class="r">1.41</td></tr><tr><td class="sc">알림톡</td><td>▲ 이용 감사 <span class=star>★</span></td><td class="r">1.40</td></tr><tr><td class="sc">친구</td><td>▲ 친구추가 수 <span class=star>★</span></td><td class="r">1.30</td></tr><tr><td class="sc">알림톡</td><td>▲ 주문·배송 <span class=star>★</span></td><td class="r">1.29</td></tr></tbody></table></div>
+      <div class="bcard dormc" style="margin-top:12px"><div class="bh">휴면 직전 신호 (멈춘 가게)</div><table class="bt"><tbody>
+        <tr><td class="sc">접속</td><td>접속 끊김 (90% 이상 감소)</td><td class="r">0.49</td></tr>
+        <tr><td class="sc">알림톡</td><td>주문·배송 급감 (90% 이상)</td><td class="r">0.48</td></tr>
+        <tr><td class="sc">친구</td><td>친구추가 수 급감 (70% 이상)</td><td class="r">0.57</td></tr>
+      </tbody></table><div class="dn2">기준 달당 10,455곳 (멈춘 가게의 36%), 멈추기 전 1년 유상 28.7억. 1년 안에 다시 보낸 곳 12.9% (나머지 멈춘 가게 18.9%)</div></div>
+    </div>
+    <div><div class="bcard"><div class="bh">4 틔우기 · 처음 시작할 때</div><table class="bt"><tbody><tr><td class="sc">친구</td><td>친구 30명 넘김</td><td class="r">4.41</td></tr><tr><td class="sc">알림톡</td><td>알림톡 새로 시작</td><td class="r">3.67</td></tr><tr><td class="sc">친구</td><td>▲ 친구추가 수</td><td class="r">2.92</td></tr><tr><td class="sc">알림톡</td><td>포인트 적립 새로 시작 <span class=star>★</span></td><td class="r">2.74</td></tr><tr><td class="sc">알림톡</td><td>리뷰 요청 새로 시작 <span class=star>★</span></td><td class="r">2.63</td></tr><tr><td class="sc">알림톡</td><td>구매 완료 새로 시작 <span class=star>★</span></td><td class="r">2.53</td></tr><tr><td class="sc">알림톡</td><td>쿠폰·포인트 소멸 새로 시작 <span class=star>★</span></td><td class="r">2.46</td></tr><tr><td class="sc">알림톡</td><td>회원가입 새로 시작 <span class=star>★</span></td><td class="r">2.37</td></tr><tr><td class="sc">접속</td><td>접속 시작 <span class=star>★</span></td><td class="r">2.00</td></tr><tr><td class="sc">알림톡</td><td>▲ 주문·배송 <span class=star>★</span></td><td class="r">1.91</td></tr><tr><td class="sc">접속</td><td>▲ 접속일 <span class=star>★</span></td><td class="r">1.90</td></tr><tr><td class="sc">같은 사업자</td><td>다른 채널이 광고 중</td><td class="r">1.53</td></tr></tbody></table></div>
+      <div class="bcard" style="margin-top:12px"><div class="bh">따로 볼 신호</div><table class="bt"><tbody>
+        <tr><td class="sc">운영</td><td>외부 운영자가 붙음 (늘리기)</td><td class="r">1.41</td></tr>
+      </tbody></table><div class="dn2">여러 채널을 다루는 운영자가 이미 챙기는 가게라 제안할지 고민 필요</div></div>
+    </div>
+  </div>
+  <div class="src">★ = 5장 표에 없는 신호. 깨우기 = 6개월 이상 안 보낸 가게가 1년 안에 다시 유상으로 보냄, 틔우기 = 처음 보내고 1년 안에 3개월 이상 이어감. 1년 기준에서 약해져 뺀 신호: 마스터 바뀜 1.35, 쿠폰·포인트 소멸 새로 시작(깨우기) 1.42 (기준 달 7개 중 5개만 1 초과). 전체 결과 outputs/timing_signal_1y_all.csv</div>
+  <div class="pg">B-2</div>
+</section>
+
+<!-- C 계산 방식 -->
+<section class="slide" data-ch="">
+  <div class="eyebrow">부록 C · 검증과 금액 계산 방식</div>
+  <div class="s-title" style="font-size:26px">같은 칸의 비슷한 가게끼리 비교했다</div>
+  <div class="grid g2" style="gap:24px">
+    <div class="card"><h4>공통 기준</h4>
+      <div class="kv">기준 달<b style="font-size:14px">24-04부터 25-10까지 분기마다 7개</b></div>
+      <div class="kv">신호 기간<b style="font-size:14px">기준 달 직전 2개월 vs 작년 같은 2개월</b></div>
+      <div class="kv">결과 기간<b style="font-size:14px">기준 달부터 1년</b></div>
+      <div class="kv">결과 돈<b style="font-size:14px">카비센 채널메시지 유상</b></div>
+      <div class="kv">제외<b style="font-size:14px">휴업·폐업, 모먼트 병행</b></div>
+    </div>
+    <div class="card"><h4>칸 (비슷한 가게 묶음)</h4>
+      <p style="margin-top:10px">늘리기: 직전 6개월 발송 횟수 4구간 × 친구 수 3구간<br>깨우기·틔우기: 친구 수 3구간<br>지키기: 발송량·친구 수가 비슷한 가게끼리</p>
+    </div>
+  </div>
+  <div class="steps" style="margin-top:20px">
+    <div class="step"><div class="ix">1</div><div><h5>판</h5><p>신호 뜬 가게 중 아직 안 움직인 곳이 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈 (지키기는 신호 가게가 더 줄인 돈)</p></div></div>
+    <div class="step"><div class="ix">2</div><div><h5>10%를 움직이면</h5><p>판의 10%. 10%는 가정이고 실제 비율은 제안한 가게와 안 한 가게를 비교하는 파일럿으로 확인</p></div></div>
+    <div class="step"><div class="ix">3</div><div><h5>이미 저절로 생기는 돈은 뺌</h5><p>신호 가게가 제안 없이 더 만든 50억은 금액에 넣지 않음</p></div></div>
+  </div>
+  <div class="pg">C</div>
+</section>
+
+<!-- D 같이 볼 것 -->
+<section class="slide" data-ch="">
+  <div class="eyebrow">부록 D · 같이 봐야 할 것</div>
+  <div class="s-title" style="font-size:26px">받는 사람, 광고성 알림톡, 대행사</div>
+  <div class="grid g3">
+    <div class="card y"><span class="tag">받는 사람</span><h4>친구에게만 보낸다</h4><p>광고 메시지는 채널 친구에게만 감. 알림톡을 받은 손님이라도 친구가 아니면 못 보냄.<br><br>알림톡 수신자를 광고 대상으로 쓰는 건 알림톡 플러스에서 법무 보류된 쟁점이라 이 제안에 넣지 않음. 친구 수는 가게 단위 합계만 씀</p></div>
+    <div class="card"><span class="tag">광고성 알림톡 의심</span><h4>쿠폰 만료 알림톡</h4><p>쿠폰·적립금 소멸 알림톡을 마케팅 용도로 쓰는 가게가 있음. 사례 5곳 중 4곳이 같은 솔루션 템플릿.<br><br>정식 채널메시지로 옮겨 올 수 있는 수요로도 볼 수 있음. 규모·발송 경로는 추가 확인</p></div>
+    <div class="card"><span class="tag">대행사</span><h4>대행이 끼면 신호가 흐려질 수 있음</h4><p>사례 13곳 중 3곳이 대행사 집행 (신사 피부과 100%, 잇더핏, 그릭데이).<br><br>가설: 직접 운영하는 가게는 신호를 따라가고, 대행사가 끼면 신호가 흐려짐. 대행과 직접을 나눠 재검증 필요</p></div>
+  </div>
+  <div class="pg">D</div>
+</section>
+
+</div></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+function fit(){const st=document.getElementById('stage');const k=Math.min(st.clientWidth/1300,st.clientHeight/740);document.getElementById('deck').style.transform='scale('+k+')'}
+function goApx(n){const i=S.indexOf(document.getElementById('apxB'));go(i+n)}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('active',j===cur));history.replaceState(null,'','#p'+(cur+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('resize',fit);fit();
+const m=location.hash.match(/#p(\d+)/);go(m?+m[1]-1:0);
+</script>
+</body>
+</html>
