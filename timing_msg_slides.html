@@ -265,6 +265,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
 .kt .kbtn.go{background:#fee500;font-weight:800;margin-top:7px}
 .kt .kbtn.sub{margin-top:4px;padding:5px 0;color:#666;font-size:10px}
 .kt .ktime{align-self:flex-end;font-size:9px;color:#7d7550;margin-left:2px}
+.gt{width:100%;border-collapse:collapse;font-size:12.5px}.gt th{font-size:11.5px;padding:5px 8px}.gt td{padding:2px 8px}#apxG .bar{bottom:78px;font-size:15px;padding:12px 20px}.gt .pill{font-size:10px;padding:1px 6px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -572,7 +573,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
       <div class="dark" style="margin-top:22px"><div class="s">틔우기는 보수적으로</div><p>10%면 지금의 3.2배가 더 움직여야 하는 수준. <b>신호 2개 이상 3,984곳만 보면 판 20억, 10%면 2억</b></p></div>
     </div>
   </div>
-  <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 지키기는 "더 줄인 돈", 나머지는 "안 움직인 가게가 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈". 10%는 가정 <a class="back" style="margin-left:6px" onclick="goC()">계산 방식 (부록 C)</a></div>
+  <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 지키기는 "더 줄인 돈", 나머지는 "안 움직인 가게가 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈". 10%는 가정 <a class="back" style="margin-left:6px" onclick="goC()">계산 방식 (부록 C)</a> <a class="back" style="margin-left:6px" onclick="goG()">업종별 (부록 G)</a></div>
   <div class="pg">12</div>
 </section>
 
@@ -811,6 +812,21 @@ tr[data-tip]:hover::after{left:auto;right:0}
   <div class="pg">F</div>
 </section>
 
+<!-- G 업종별 -->
+<section class="slide small" data-ch="" id="apxG">
+  <div class="eyebrow">부록 G · 업종별로 나눠 보기 <a class="back" onclick="go(11)">← 12페이지로</a></div>
+  <div class="s-title" style="font-size:24px">신호가 가리키는 돈의 63%는 쇼핑·브랜드 업종, 동네 가게 업종은 14%</div>
+  <table class="gt" style="margin-top:12px">
+    <thead><tr><th>업종</th><th class="r">제안 대상 (곳)</th><th class="r">지키기</th><th class="r">늘리기</th><th class="r">깨우기</th><th class="r">틔우기</th><th class="r">합계 (억)</th><th class="r">비중</th><th class="r">신호 배수 (지키기 · 늘리기 · 깨우기 · 틔우기)</th></tr></thead>
+    <tbody><tr><td>오프라인 소매</td><td class="r">8,933</td><td class="r">13.3</td><td class="r">39.6</td><td class="r">4.2</td><td class="r">32.3</td><td class="r"><b>89.4</b></td><td class="r">23%</td><td class="r">1.5 · 1.5 · 1.7 · 4.1</td></tr><tr><td>제조 (의류·식품·화장품 등)</td><td class="r">3,594</td><td class="r">9.4</td><td class="r">32.2</td><td class="r">1.9</td><td class="r">12.1</td><td class="r"><b>55.6</b></td><td class="r">15%</td><td class="r">1.5 · 1.5 · 1.5 · 3.4</td></tr><tr><td>미디어·IT·게임</td><td class="r">2,880</td><td class="r">9.1</td><td class="r">24.6</td><td class="r">2.1</td><td class="r">13.4</td><td class="r"><b>49.1</b></td><td class="r">13%</td><td class="r">1.3 · 1.5 · 1.8 · 3.6</td></tr><tr><td>도매·유통</td><td class="r">3,096</td><td class="r">6.8</td><td class="r">24.8</td><td class="r">1.5</td><td class="r">11.3</td><td class="r"><b>44.5</b></td><td class="r">12%</td><td class="r">1.5 · 1.4 · 1.5 · 3.5</td></tr><tr><td>전문·사업 서비스</td><td class="r">2,657</td><td class="r">2.0</td><td class="r">9.0</td><td class="r">1.4</td><td class="r">9.0</td><td class="r"><b>21.4</b></td><td class="r">6%</td><td class="r">1.4 · 1.3 · 1.4 · 3.3</td></tr><tr><td>금융·보험</td><td class="r">367</td><td class="r">2.7</td><td class="r">13.5</td><td class="r">0.3</td><td class="r">3.1</td><td class="r"><b>19.6</b></td><td class="r">5%</td><td class="r">1.3 · 1.4 · 2.2 · 5.6</td></tr><tr><td>건물 임대·부동산</td><td class="r">602</td><td class="r">0.9</td><td class="r">14.1</td><td class="r">0.2</td><td class="r">3.3</td><td class="r"><b>18.5</b></td><td class="r">5%</td><td class="r">1.4 · 1.4 · 1.6 · 5.0</td></tr><tr><td>병원·의료 <span class="pill">동네 가게</span></td><td class="r">2,001</td><td class="r">0.7</td><td class="r">9.1</td><td class="r">0.8</td><td class="r">6.5</td><td class="r"><b>17.1</b></td><td class="r">4%</td><td class="r">1.4 · 1.5 · 1.3 · 2.8</td></tr><tr><td>학원·교육 <span class="pill">동네 가게</span></td><td class="r">2,197</td><td class="r">1.4</td><td class="r">5.2</td><td class="r">0.6</td><td class="r">4.4</td><td class="r"><b>11.7</b></td><td class="r">3%</td><td class="r">1.3 · 1.4 · 1.7 · 3.9</td></tr><tr><td>여가·스포츠·숙박 <span class="pill">동네 가게</span></td><td class="r">1,643</td><td class="r">1.2</td><td class="r">4.3</td><td class="r">0.5</td><td class="r">4.6</td><td class="r"><b>10.7</b></td><td class="r">3%</td><td class="r">1.3 · 1.3 · 1.5 · 2.7</td></tr><tr><td>뷰티·생활 서비스 <span class="pill">동네 가게</span></td><td class="r">2,760</td><td class="r">1.5</td><td class="r">2.5</td><td class="r">0.8</td><td class="r">5.1</td><td class="r"><b>9.8</b></td><td class="r">3%</td><td class="r">1.2 · 1.5 · 1.5 · 4.2</td></tr><tr><td>음식점·카페 <span class="pill">동네 가게</span></td><td class="r">1,182</td><td class="r">0.5</td><td class="r">1.2</td><td class="r">0.6</td><td class="r">2.8</td><td class="r"><b>5.0</b></td><td class="r">1%</td><td class="r">1.4 · 1.4 · 1.7 · 7.0</td></tr><tr><td>기관·단체</td><td class="r">871</td><td class="r">1.2</td><td class="r">5.1</td><td class="r">0.3</td><td class="r">1.5</td><td class="r"><b>8.1</b></td><td class="r">2%</td><td class="r">1.3 · 1.4 · 1.9 · 3.5</td></tr><tr><td>기타</td><td class="r">881</td><td class="r">0.6</td><td class="r">2.8</td><td class="r">0.5</td><td class="r">4.3</td><td class="r"><b>8.1</b></td><td class="r">2%</td><td class="r">1.3 · 1.3 · 1.3 · 7.4</td></tr><tr><td>업종 불명</td><td class="r">2,362</td><td class="r">1.7</td><td class="r">3.8</td><td class="r">1.0</td><td class="r">6.3</td><td class="r"><b>12.8</b></td><td class="r">3%</td><td class="r">1.2 · 1.6 · 2.0 · 11.2</td></tr><tr class="tot"><td>합계</td><td class="r">36,027</td><td class="r">53.0</td><td class="r">191.9</td><td class="r">16.7</td><td class="r">119.9</td><td class="r"><b>381.4</b></td><td class="r">100%</td><td class="r"></td></tr></tbody>
+  </table>
+  <div class="bar">동네 가게 업종 5개는 제안 대상의 27%지만 돈은 54억(14%). 신호는 15개 업종 모두 4방향에서 7개 기준 달 내내 1을 넘음</div>
+  <div class="src">업종: 국세청 업종코드(크럭스, 26-12-20)를 묶음. 코드가 없으면 카카오 채널 카테고리, "서비스 일반"은 업종 불명. 돈 기준 87%가 업종코드로 분류됨<br>
+  금액은 12페이지와 같은 계산(억, 1년). 지키기는 53억을 업종 비중으로 나눔. 신호 배수는 업종 안에서 신호 있는 가게와 없는 가게의 결과 비율(칸 구분 없이), 7개 기준 달 평균<br>
+  건물 임대·부동산은 점포 임대 사업자로 등록된 쇼핑몰·공공기관 등이 섞여 있음</div>
+  <div class="pg">G</div>
+</section>
+
 </div></div>
 <script>
 const S=[...document.querySelectorAll('.slide')];let cur=0;
@@ -818,6 +834,7 @@ function fit(){const st=document.getElementById('stage');const k=Math.min(st.cli
 function goC(){go(S.indexOf(document.getElementById('apxC')))}
 function goE(){go(S.indexOf(document.getElementById('apxE')))}
 function goF(){go(S.indexOf(document.getElementById('apxF')))}
+function goG(){go(S.indexOf(document.getElementById('apxG')))}
 function goR(){go(S.indexOf(document.getElementById('apxR')))}
 function goApx(n){const i=S.indexOf(document.getElementById('apxB'));go(i+n)}
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('active',j===cur));history.replaceState(null,'','#p'+(cur+1))}
