@@ -107,6 +107,15 @@ td.hi{background:var(--yelsoft);font-weight:700}
 .s6 td,.s6 th{font-size:15px}
 .s6 tr.hi2 td{background:#fff8d6}
 .s6 tr.tot td{background:#f4f5f7;color:var(--ink2)}
+.cellx{margin-top:10px}
+.cxh{font-size:12.5px;font-weight:800;margin-bottom:4px}.cxh span{font-weight:500;color:var(--mute);font-size:11px;margin-left:4px}
+.slide .cxt{width:100%;border-collapse:collapse;margin:0;table-layout:fixed}
+.slide .cxt th,.slide .cxt td{font-size:10.5px;padding:3px 2px;border:1.5px solid #fff;text-align:center;line-height:1.25;vertical-align:middle}
+.slide .cxt th{background:#eceef1;font-weight:700;color:var(--ink2)}
+.slide .cxt tr:first-child th:first-child{font-size:9.5px;font-weight:500}
+.slide .cxt td{background:var(--soft);height:18px}
+.slide .cxt td.on{background:var(--ink);color:#fff;font-weight:700}
+.cxn{font-size:11px;color:var(--ink2);margin-top:5px;line-height:1.45}
 .crit{margin-top:8px;border:1px solid #e3e5e9;border-radius:10px;padding:9px 14px}
 .crit .ch{font-size:12.5px;font-weight:800;color:var(--blue);margin-bottom:4px}
 .cline{display:flex;align-items:center;gap:12px;padding:4px 0;font-size:12px}
@@ -123,11 +132,11 @@ td.hi{background:var(--yelsoft);font-weight:700}
 .rstep{display:flex;gap:10px;background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.5}
 .rstep b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
 .rstep h4{font-size:13.5px;margin:0 0 2px}.rstep span{color:var(--mute);font-size:11.5px}
-.dlab{font-size:12.5px;font-weight:700;margin-bottom:6px}.dlab em{font-style:normal;color:#8a9099;margin-left:6px}.dlab em.r{color:#e5484d}
-.dg{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;width:280px}
-.dg i{display:block;width:10px;height:10px;border-radius:50%;background:#e3e5e9}
+.dlab{font-size:12.5px;font-weight:700;margin-bottom:4px}.dlab em{font-style:normal;color:#8a9099;margin-left:6px}.dlab em.r{color:#e5484d}
+.dg{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;width:200px}
+.dg i{display:block;width:7px;height:7px;border-radius:50%;background:#e3e5e9}
 .dg i.g{background:#8a9099}.dg i.r{background:#e5484d}
-.dres{margin-top:14px;font-size:13px;font-weight:700;background:var(--yelsoft);border-radius:8px;padding:8px 10px}
+.dres{margin-top:10px;font-size:13px;font-weight:700;background:var(--yelsoft);border-radius:8px;padding:8px 10px}
 .rbox{background:var(--soft);border-radius:10px;padding:9px 12px;margin-bottom:8px}
 .rbox h4{font-size:12.5px;color:var(--blue);margin:0 0 4px}
 .rbox.warn{background:#fff8e6}.rbox.warn h4{color:#b26a00}
@@ -593,14 +602,24 @@ td.hi{background:var(--yelsoft);font-weight:700}
   <div class="rd">
     <div class="rdl">
       <div class="rstep"><b>1</b><div><h4>신호</h4>기준 달 직전 2개월이 1년 전 같은 2개월보다 변했나<br><span>예: 보내는 횟수가 줄었다</span></div></div>
-      <div class="rstep"><b>2</b><div><h4>비교 상대</h4>발송량·친구 수가 비슷한 가게끼리 같은 칸에 묶어 비교<br><span>큰 가게와 작은 가게를 섞어서 생기는 착시를 막음</span></div></div>
+      <div class="rstep"><b>2</b><div><h4>비교 상대</h4>발송량·친구 수가 비슷한 가게끼리 같은 칸에 묶어 비교 (가운데 아래 표)<br><span>큰 가게와 작은 가게를 섞어서 생기는 착시를 막음</span></div></div>
       <div class="rstep"><b>3</b><div><h4>결과</h4>그 뒤 1년 안에 그 일이 일어났나<br><span>지키기라면 광고를 줄였나</span></div></div>
       <div class="rstep"><b>4</b><div><h4>배수</h4>신호 뜬 가게에서 결과가 나온 비율 ÷ 신호 없는 가게에서 결과가 나온 비율<br><span>기준 달 7개에서 따로 계산해 평균 (아래)</span></div></div>
     </div>
     <div class="rdm">
       <div class="dlab">신호 없는 가게 100곳 <em>10곳이 광고를 줄임</em></div><div class="dg"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
-      <div class="dlab" style="margin-top:12px">보내는 횟수가 줄어든 가게 100곳 <em class="r">18곳이 광고를 줄임</em></div><div class="dg"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+      <div class="dlab" style="margin-top:8px">보내는 횟수가 줄어든 가게 100곳 <em class="r">18곳이 광고를 줄임</em></div><div class="dg"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
       <div class="dres">18 ÷ 10 = 약 1.8배<br><span style="font-weight:500;font-size:11.5px;color:var(--ink2)">10곳·18곳은 이해를 돕는 예시 숫자</span></div>
+      <div class="cellx">
+        <div class="cxh">비슷한 가게 = 같은 칸 <span>지키기·늘리기 예시, 12칸</span></div>
+        <table class="cxt"><tr><th>직전 6개월 발송 \ 친구 수</th><th>300명 미만</th><th>300에서 2,999명</th><th>3,000명 이상</th></tr>
+        <tr><th>6회 미만</th><td></td><td></td><td></td></tr>
+        <tr><th>6에서 11회</th><td></td><td></td><td></td></tr>
+        <tr><th>12에서 23회</th><td></td><td class="on">이 칸 안에서만 비교</td><td></td></tr>
+        <tr><th>24회 이상</th><td></td><td></td><td></td></tr></table>
+        <div class="cxn">칸마다 비교 후 12칸을 합쳐 배수 하나로. 깨우기·틔우기는 친구 수 3칸</div>
+      </div>
+
     </div>
     <div class="rdr">
       <div class="rbox"><h4>배수 읽기</h4>
