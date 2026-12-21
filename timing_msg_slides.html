@@ -76,6 +76,15 @@ td.hi{background:var(--yelsoft);font-weight:700}
 .deftag{display:flex;flex-direction:column;gap:5px;margin-top:10px}
 .deftag span{font-size:13px;color:var(--ink2)}
 .deftag b{display:inline-block;background:var(--soft);border-radius:6px;padding:2px 8px;margin-right:8px;font-size:12px;color:var(--ink);min-width:72px;text-align:center}
+.slide .mat{margin-top:18px}.slide .mat td{font-size:13px;padding:9px 10px;vertical-align:middle}
+.mat tr.hl3 td{background:#fffbe8}
+.mat .now{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:#b26a00;background:#fff1c2;border-radius:4px;padding:0 5px}
+.combo{margin-top:16px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px}
+.combo .ct{font-size:12px;font-weight:700;color:#c9cdd4;margin-bottom:6px}
+.combo .cb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}
+.combo .cb span{white-space:nowrap}.combo em{font-style:normal;display:block;font-size:10.5px;color:#9aa0a8}
+.combo .pl{color:#9aa0a8;font-weight:700}
+.combo .res{color:var(--yel);font-weight:700;white-space:normal!important;flex:1;min-width:300px}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .st{border-radius:12px;padding:18px;background:var(--soft);position:relative}
 .st .n{font-size:13px;font-weight:700;color:var(--blue)}
@@ -443,7 +452,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     <div style="display:flex;justify-content:center;padding-top:20px">
       <div class="phone" style="border-color:#000;padding:0"><div class="kt">
         <div class="ksb"><span>10:51</span><span>5G ▮</span></div>
-        <div class="khd"><span class="pillb">‹ 999+</span><span class="tl">카카오비즈니스 파트너센터<i>챗봇 채팅중</i></span><span class="pillb">⌕ ☰</span></div>
+        <div class="khd"><span class="pillb">‹</span><span class="tl">카카오비즈니스 파트너센터</span><span class="pillb">⌕ ☰</span></div>
         <div class="kmsg"><div class="kav">kakao<br>business<br>partner</div><div>
           <div class="kname">카카오비즈니스 파트너센터</div>
           <div style="display:flex;align-items:flex-end"><div class="kcard">
@@ -451,18 +460,17 @@ tr[data-tip]:hover::after{left:auto;right:0}
             <div class="kbody"><div class="h">[안내] 쁨글로벌의원홍대 타이밍 리포트</div><div>예약 알림톡이 작년 이맘때보다 줄었어요.</div><div class="gap"></div><div>📉 예약 완료 알림톡 (5·6월)</div><div>- 올해 : 9,855건</div><div>- 작년 : 27,186건</div><div>👉 작년보다 64% 감소</div><div class="gap"></div><div>채널 친구 20,493명에게 재예약 혜택을 보낼 수 있어요 (약 31만 원)</div>
               <div class="gap"></div><div class="ft">수신거부 | 홈 &gt; 채널 차단</div>
               <div class="kbtn">메시지 초안 보기</div></div>
-          </div><span class="ktime">오전<br>10:51</span></div>
+          </div></div>
         </div></div>
-        <div style="font-size:9px;color:#9a9270;text-align:center;margin-top:10px">화면 예시 · 숫자는 실제 값</div>
       </div></div>
     </div>
     <div style="padding-top:38px">
       <div class="eyebrow">누구에게 · 제안은 세 줄</div>
       <div class="s-title">이미 <span class="hl">모여 있는 친구</span>와<br>그 친구에게 보낼 메시지를 알려 준다</div>
       <div class="steps" style="margin-top:26px">
-        <div class="step"><div class="ix">1</div><div><h5>왜 지금</h5><p>가게 신호를 사장님 말로. "예약이 64% 줄었어요"</p></div></div>
+        <div class="step"><div class="ix">1</div><div><h5>왜 지금</h5><p>가게에 생긴 변화를 숫자와 함께 쉬운 말로 알려 줌. "예약이 작년보다 64% 줄었어요"</p></div></div>
         <div class="step"><div class="ix">2</div><div><h5>모여 있는 친구</h5><p>채널 친구 수. 알림톡을 시작하며 새로 생긴 친구도 보여 줌</p></div></div>
-        <div class="step"><div class="ix">3</div><div><h5>보낼 수 있는 메시지 + 비용</h5><p>알림톡 문구로 고른 초안. 사장님이 승인하면 바로 발송</p></div></div>
+        <div class="step"><div class="ix">3</div><div><h5>보낼 수 있는 메시지 + 비용</h5><p>가게 데이터(알림톡 문구, 업종, 지난 광고 등)로 만든 초안. 사장님이 승인하면 바로 발송</p></div></div>
       </div>
       <ul class="note">
         <li>친구에게 가는 건 채널메시지(광고). 알림톡은 거래 정보만 실을 수 있음</li>
@@ -473,11 +481,34 @@ tr[data-tip]:hover::after{left:auto;right:0}
   <div class="pg">8</div>
 </section>
 
-<!-- 8 무엇을 -->
+<!-- 9 무엇을: 재료 전체 -->
 <section class="slide" data-ch="3">
   <div class="chips"><span>1 왜</span><span>2 언제</span><span class="on">3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
   <div class="eyebrow">무엇을 · 메시지 재료</div>
-  <div class="s-title">가게가 이미 보내는 <span class="hl">알림톡 문구</span>에 메시지 재료가 있다</div>
+  <div class="s-title">보낼 메시지의 재료는 <span class="hl">가게가 이미 남긴 데이터</span>에 있다</div>
+  <table class="mat">
+    <thead><tr><th style="width:170px">재료</th><th style="width:290px">여기서 알 수 있는 것</th><th style="width:150px">메시지에서 쓰는 곳</th><th>이렇게 쓴다 (예시)</th></tr></thead>
+    <tbody>
+      <tr><td><b>가게 신호</b></td><td>무엇이 얼마나 변했나</td><td>왜 지금</td><td>"예약이 작년보다 64% 줄었어요. 재예약 혜택을 보내 볼까요?"</td></tr>
+      <tr class="hl3"><td><b>알림톡 문구</b> <span class="now">지금 보는 중</span></td><td>파는 것, 손님과의 관계 (예약제, 포인트 적립, 웨이팅)</td><td>무엇을</td><td>예약 확정 알림톡을 보내는 피부과라면 "재예약 10% 할인"</td></tr>
+      <tr><td><b>업종</b></td><td>시즌, 손님이 다시 오는 주기</td><td>무엇을, 언제</td><td>골프장이라면 봄 시즌 오픈 전에 "4월 평일 그린피 할인"</td></tr>
+      <tr><td><b>지난 광고</b></td><td>예전에 보낸 문구, 반응이 좋았던 형식</td><td>초안의 말투·형식</td><td>작년 이맘때 보낸 "빙수 출시" 광고를 바탕으로 "올해도 빙수 시작했어요"</td></tr>
+      <tr><td><b>손님 신호</b></td><td>재방문 주기, 쿠폰을 안 쓴 손님 등</td><td>누구에게</td><td>전체 친구 대신 방문한 지 한 달 지난 친구에게만 "다시 방문 쿠폰"</td></tr>
+      <tr><td><b>쿠폰·소식, 상품</b></td><td>이미 만들어 둔 혜택, 톡체크아웃·예약하기 상품</td><td>바로 붙일 혜택</td><td>만들어 둔 "첫 방문 20% 쿠폰"을 붙여서 바로 보내기</td></tr>
+    </tbody>
+  </table>
+  <div class="combo"><div class="ct">재료를 합치면</div><div class="cb">
+    <span><em>가게 신호</em>예약 64% 감소</span><span class="pl">+</span><span><em>알림톡 문구</em>예약 확정, 피부과</span><span class="pl">+</span><span><em>업종</em>여름 전 관리 시즌</span><span class="pl">+</span><span><em>친구</em>20,493명</span><span class="pl">=</span>
+    <span class="res">"여름 전 피부 관리, 이번 달 재예약하면 10% 할인" 친구 20,493명에게, 약 31만 원</span></div></div>
+  <div class="src">예시 문구는 설명용. 쁨글로벌의원홍대의 신호·친구 수·비용은 실제 값(8페이지 화면과 같음). 받는 사람은 채널 친구만 (부록 D)</div>
+  <div class="pg">9</div>
+</section>
+
+<!-- 8 무엇을 -->
+<section class="slide" data-ch="3">
+  <div class="chips"><span>1 왜</span><span>2 언제</span><span class="on">3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
+  <div class="eyebrow">무엇을 · 재료 중 알림톡 문구 (지금 보는 중)</div>
+  <div class="s-title">그중 <span class="hl">알림톡 문구</span>가 가게를 가장 구체적으로 알려 준다</div>
   <table>
     <thead><tr><th style="width:120px">알림톡 종류</th><th style="width:200px">사례 가게</th><th style="width:270px">실제 문구 (요약)</th><th>여기서 읽히는 것</th><th>보낼 수 있는 메시지</th></tr></thead>
     <tbody>
@@ -494,7 +525,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
   </div>
   <div class="bar">알림톡 대부분이 솔루션 공용 템플릿이라, <b>템플릿만으로 업종과 손님 관계를 자동 분류</b>할 수 있다 (검증 예정)</div>
   <div class="src">사례 13곳 실제 알림톡 문구. 쿠폰 만료 알림톡은 광고성 알림톡으로 의심되는 사례 포함 (부록 D)</div>
-  <div class="pg">9</div>
+  <div class="pg">10</div>
 </section>
 
 <!-- 10 화면 예시 4방향 -->
@@ -513,7 +544,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     <li>영천처럼 친구가 수백 명인 가게는 첫 발송 규모가 작음. 친구를 모으는 장치와 함께 제안해야 함</li>
   </ul>
   <div class="bar">"같은 그룹 다른 채널은 보내고 있어요"도 신호다. <b>같은 사업자 신호 1.5배</b>를 문구로 쓴다</div>
-  <div class="pg">10</div>
+  <div class="pg">11</div>
 </section>
 
 <!-- 11 얼마 -->
@@ -539,7 +570,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     </div>
   </div>
   <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 지키기는 "더 줄인 돈", 나머지는 "안 움직인 가게가 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈". 10%는 가정. 계산 방식은 부록 C</div>
-  <div class="pg">11</div>
+  <div class="pg">12</div>
 </section>
 
 <!-- 12 기존 과제와 차이 -->
@@ -561,7 +592,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     <div class="card"><h4 style="font-size:16px">이어 붙이는 방식</h4><p>우리 신호로 가게와 시점을 고르고, 콘텐츠가 있으면 문·메이의 카드와 초안을 쓰고, 날짜·톤은 지니 패턴으로 보정</p></div>
     <div class="card"><h4 style="font-size:16px">모두 아직 모르는 것</h4><p>그때 제안하면 매출이 지켜지거나 늘어나는지. 실제 발송 시험으로만 확인 가능</p></div>
   </div>
-  <div class="pg">12</div>
+  <div class="pg">13</div>
 </section>
 
 <!-- 13 실행 -->
@@ -589,7 +620,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
       </div>
     </div>
   </div>
-  <div class="pg">13</div>
+  <div class="pg">14</div>
 </section>
 
 <!-- A 사례 13곳 -->
