@@ -106,7 +106,19 @@ td.hi{background:var(--yelsoft);font-weight:700}
 .s6 td,.s6 th{font-size:15px}
 .s6 tr.hi2 td{background:#fff8d6}
 .s6 tr.tot td{background:#f4f5f7;color:var(--ink2)}
-.rd{display:grid;grid-template-columns:330px 300px 1fr;gap:22px;margin-top:10px}
+.crit{margin-top:8px;border:1px solid #e3e5e9;border-radius:10px;padding:9px 14px}
+.crit .ch{font-size:12.5px;font-weight:800;color:var(--blue);margin-bottom:4px}
+.cline{display:flex;align-items:center;gap:12px;padding:4px 0;font-size:12px}
+.cline+.cline{border-top:1px dashed #e3e5e9}
+.ck{flex:none;width:62px;font-weight:700}
+.tl{display:flex;align-items:center;gap:6px}
+.tb{white-space:nowrap;display:inline-flex;flex-direction:column;align-items:center;border-radius:7px;padding:3px 10px;font-weight:700;font-size:12px;line-height:1.3}
+.tb small{font-weight:500;font-size:10.5px;color:var(--ink2)}
+.tb.ly{background:#eceef1}.tb.sg{background:#ffe9e9;color:#b42318}.tb.bm{background:var(--ink);color:#fff}.tb.bm small{color:#d5d8dd}.tb.rs{background:#e4edff;color:#1d4ed8}
+.vs{font-size:11px;color:var(--mute)}.ar{font-size:9px;color:var(--mute)}
+.cn{color:var(--ink2);margin-left:6px}
+.bms{display:flex;gap:4px;flex:none}.bms i{white-space:nowrap}.bms i{font-style:normal;background:var(--ink);color:#fff;border-radius:5px;padding:2px 7px;font-size:11.5px;font-weight:700}
+.rd{display:grid;grid-template-columns:330px 300px 1fr;gap:22px;margin-top:6px}
 .rstep{display:flex;gap:10px;background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.5}
 .rstep b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
 .rstep h4{font-size:13.5px;margin:0 0 2px}.rstep span{color:var(--mute);font-size:11.5px}
@@ -579,10 +591,10 @@ td.hi{background:var(--yelsoft);font-weight:700}
   <div class="s-title" style="font-size:26px">"보내는 횟수 감소 1.76배"는 이렇게 읽는다</div>
   <div class="rd">
     <div class="rdl">
-      <div class="rstep"><b>1</b><div><h4>신호</h4>최근 2개월이 1년 전 같은 2개월보다 변했나<br><span>예: 보내는 횟수가 줄었다</span></div></div>
+      <div class="rstep"><b>1</b><div><h4>신호</h4>기준 달 직전 2개월이 1년 전 같은 2개월보다 변했나<br><span>예: 보내는 횟수가 줄었다</span></div></div>
       <div class="rstep"><b>2</b><div><h4>비교 상대</h4>발송량·친구 수가 비슷한 가게끼리 같은 칸에 묶어 비교<br><span>큰 가게와 작은 가게를 섞어서 생기는 착시를 막음</span></div></div>
       <div class="rstep"><b>3</b><div><h4>결과</h4>그 뒤 1년 안에 그 일이 일어났나<br><span>지키기라면 광고를 줄였나</span></div></div>
-      <div class="rstep"><b>4</b><div><h4>배수</h4>신호 뜬 가게에서 결과가 나온 비율 ÷ 신호 없는 가게에서 결과가 나온 비율<br><span>기준 달 7개(24-04부터 25-10까지 분기마다)의 평균</span></div></div>
+      <div class="rstep"><b>4</b><div><h4>배수</h4>신호 뜬 가게에서 결과가 나온 비율 ÷ 신호 없는 가게에서 결과가 나온 비율<br><span>기준 달 7개에서 따로 계산해 평균 (아래)</span></div></div>
     </div>
     <div class="rdm">
       <div class="dlab">신호 없는 가게 100곳 <em>10곳이 광고를 줄임</em></div><div class="dg"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
@@ -607,7 +619,13 @@ td.hi{background:var(--yelsoft);font-weight:700}
       </div>
     </div>
   </div>
-  <div class="src">남긴 기준: 배수 1.2 이상, 기준 달 7개 중 6개 이상에서 1 초과, 기준 달당 신호 뜬 가게 30곳 이상. 부록의 가게 수 = 신호가 뜬 가게, 기준 달 7개 평균. 휴업·폐업, 모먼트 병행 가게 제외. 칸 나누는 방식은 부록 C</div>
+  <div class="crit">
+    <div class="ch">기준 정리</div>
+    <div class="cline"><span class="ck">기간</span><span class="tl"><span class="tb ly">24-02·24-03<small>1년 전 같은 2개월</small></span><span class="vs">비교</span><span class="tb sg">25-02·25-03<small>신호 2개월</small></span><span class="ar">▶</span><span class="tb bm">25-04<small>기준 달</small></span><span class="tb rs">25-04부터 26-03까지<small>결과 1년</small></span></span><span class="cn">기준 달이 25-04일 때 예시</span></div>
+    <div class="cline"><span class="ck">반복</span><span class="bms"><i>24-04</i><i>24-07</i><i>24-10</i><i>25-01</i><i>25-04</i><i>25-07</i><i>25-10</i></span><span class="cn">분기마다 기준 달 7개에서 각각 계산하고 평균. 한 시기에만 광고를 쉰 가게가 있어도 결과가 쏠리지 않음</span></div>
+    <div class="cline"><span class="ck">남긴 신호</span><span class="cn" style="margin:0">평균 배수 1.2 이상 · 7번 중 6번 이상 배수 1 초과 · 기준 달마다 신호 뜬 가게 30곳 이상</span></div>
+  </div>
+  <div class="src">부록의 가게 수 = 신호가 뜬 가게, 기준 달 7개 평균. 휴업·폐업, 모먼트 병행 가게 제외. 칸 나누는 방식은 부록 C</div>
   <div class="pg">B-0</div>
 </section>
 
