@@ -572,7 +572,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
       <div class="dark" style="margin-top:22px"><div class="s">틔우기는 보수적으로</div><p>10%면 지금의 3.2배가 더 움직여야 하는 수준. <b>신호 2개 이상 3,984곳만 보면 판 20억, 10%면 2억</b></p></div>
     </div>
   </div>
-  <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 지키기는 "더 줄인 돈", 나머지는 "안 움직인 가게가 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈". 10%는 가정. 계산 방식은 부록 C</div>
+  <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 지키기는 "더 줄인 돈", 나머지는 "안 움직인 가게가 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈". 10%는 가정 <a class="back" style="margin-left:6px" onclick="goC()">계산 방식 (부록 C)</a></div>
   <div class="pg">12</div>
 </section>
 
@@ -736,8 +736,8 @@ tr[data-tip]:hover::after{left:auto;right:0}
 </section>
 
 <!-- C 계산 방식 -->
-<section class="slide" data-ch="">
-  <div class="eyebrow">부록 C · 검증과 금액 계산 방식</div>
+<section class="slide" data-ch="" id="apxC">
+  <div class="eyebrow">부록 C · 검증과 금액 계산 방식 <a class="back" onclick="go(11)">← 12페이지로</a></div>
   <div class="s-title" style="font-size:26px">같은 칸의 비슷한 가게끼리 비교했다</div>
   <div class="grid g2" style="gap:24px">
     <div class="card"><h4>공통 기준</h4>
@@ -815,6 +815,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
 <script>
 const S=[...document.querySelectorAll('.slide')];let cur=0;
 function fit(){const st=document.getElementById('stage');const k=Math.min(st.clientWidth/1300,st.clientHeight/740);document.getElementById('deck').style.transform='scale('+k+')'}
+function goC(){go(S.indexOf(document.getElementById('apxC')))}
 function goE(){go(S.indexOf(document.getElementById('apxE')))}
 function goF(){go(S.indexOf(document.getElementById('apxF')))}
 function goR(){go(S.indexOf(document.getElementById('apxR')))}
