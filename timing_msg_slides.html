@@ -64,6 +64,15 @@ td.r,th.r{text-align:right}
 td.hi{background:var(--yelsoft);font-weight:700}
 .small table{font-size:12px}.small td{padding:7px 8px}
 /* states flow */
+.tree{margin-top:18px}
+.tq0{text-align:center;font-size:15px;font-weight:800;background:var(--ink);color:#fff;border-radius:10px;padding:8px 0}
+.tq0 span{font-size:11.5px;font-weight:600;color:#c9cdd4;margin-right:8px}
+.tl1{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;position:relative}
+.tb1{text-align:center;font-size:14px;font-weight:800;background:#e4edff;color:#1d4ed8;border-radius:9px;padding:7px 0}
+.tb1 small{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-top:1px}
+.tl2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.tl2 span{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink2);border-bottom:2px solid #c9d6f5;padding-bottom:4px}
+.tnote{margin-top:14px;font-size:13px;color:var(--ink2);background:var(--soft);border-radius:8px;padding:8px 12px}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .st{border-radius:12px;padding:18px;background:var(--soft);position:relative}
 .st .n{font-size:13px;font-weight:700;color:var(--blue)}
@@ -345,12 +354,18 @@ tr[data-tip]:hover::after{left:auto;right:0}
   <div class="chips"><span class="on">1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
   <div class="eyebrow">놓치는 순간</div>
   <div class="s-title">놓치는 순간은 <span class="hl">네 가지</span>, 가게 상태마다 다르다</div>
-  <div class="flow">
+  <div class="tree">
+    <div class="tq0"><span>모든 채널</span> 지금 광고를 보내고 있나?</div>
+    <div class="tl1"><div class="tb1">보내는 중 <small>광고가 어느 쪽으로 갈 조짐인가?</small></div><div class="tb1">안 보내는 중 <small>예전에 보낸 적이 있나?</small></div></div>
+    <div class="tl2"><span>줄어들 조짐</span><span>늘어날 조짐</span><span>보낸 적 있음</span><span>한 번도 없음</span></div>
+  </div>
+  <div class="flow" style="margin-top:8px">
     <div class="st"><div class="n">1 지키기</div><h4>줄어들 때</h4><div class="who">지금 보내는 가게</div><div class="q">장사가 꺾이면 광고부터 줄인다. 줄이기 전에 붙잡는다</div><div class="pool">보내는 중 42,891채널<br>연 752억</div></div>
     <div class="st"><div class="n">2 늘리기</div><h4>늘어날 때</h4><div class="who">지금 보내는 가게</div><div class="q">손님이 늘어난 순간, 다음에도 오게 더 보낸다</div><div class="pool">보내는 중 42,891채널<br>(지키기와 같은 판)</div></div>
     <div class="st"><div class="n">3 깨우기</div><h4>멈췄을 때</h4><div class="who">보낸 적 있고 지금은 쉬는 가게</div><div class="q">다시 보낼 이유가 생긴 순간을 알려 준다</div><div class="pool">쉬는 중·멈춤 157,816채널<br>멈추기 전 연 55억</div></div>
     <div class="st"><div class="n">4 틔우기</div><h4>처음 시작할 때</h4><div class="who">한 번도 안 보낸 가게</div><div class="q">가게를 새로 열거나 손님이 모이기 시작한 순간, 첫 메시지를 권한다</div><div class="pool">안 보냄 147.4만채널<br>그중 알림톡 발송 13.3만</div></div>
   </div>
+  <div class="tnote">질문 두 개로 모든 가게가 이 네 상태 중 하나에 들어감. 고객 생애주기의 시작(틔우기), 성장(늘리기), 유지(지키기), 복귀(깨우기)와 같은 틀</div>
   <div class="bar">공통점: 사장님은 <b>지금이 보낼 때인지 모른다</b>. 카카오는 데이터로 그 순간을 볼 수 있다</div>
   <div class="src">26-10 기준, 카비센 채널메시지. 보내는 중 = 최근 2개월 안에 보냄, 쉬는 중 = 2개월에서 5개월 안 보냄, 멈춤 = 6개월 이상. 모먼트 병행 3,005채널 제외</div>
   <div class="pg">4</div>
