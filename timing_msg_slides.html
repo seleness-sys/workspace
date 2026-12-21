@@ -304,7 +304,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
   <div class="rows">
     <div class="row"><div class="k"><span class="num">1</span>왜</div><div class="t">사장님은 가게가 변하는 순간에 대응하지 못한다</div><div class="d">손님이 줄 때 광고도 같이 줄이고, 늘 때는 붙잡지 못함</div></div>
     <div class="row"><div class="k"><span class="num">2</span>언제</div><div class="t">카카오는 그 순간을 다양한 신호로 찾을 수 있다</div><div class="d">알림톡이나 친구 수가 변하거나, 광고 보내는 횟수가 줄어든 가게는 그 뒤 광고가 크게 달라짐</div></div>
-    <div class="row"><div class="k"><span class="num">3</span>어떻게</div><div class="t">보낼 메시지를 사장님에게 제안한다</div><div class="d">사장님은 초안을 보고 승인만 하면 됨</div></div>
+    <div class="row"><div class="k"><span class="num">3</span>어떻게</div><div class="t">보낼 메시지를 사장님에게 제안한다</div><div class="d">사장님은 초안을 보고 승인만 하면 됨<br><a class="back" style="margin-left:0" onclick="goF()">친구가 적은 가게는 메가채널 친구로 넓히는 확장안도 (부록 F)</a></div></div>
     <div class="row"><div class="k"><span class="num">4</span>얼마</div><div class="t">1년에 382억이 걸려 있다</div><div class="d">10%만 움직여도 38억</div></div>
     <div class="row"><div class="k"><span class="num">5</span>검증</div><div class="t">사장님이 실제로 보내는지는 파일럿으로 확인한다</div><div class="d">일부 가게는 제안하지 않고 남겨 두고, 제안한 가게와 매출을 비교</div></div>
   </div>
@@ -534,9 +534,9 @@ tr[data-tip]:hover::after{left:auto;right:0}
 <section class="slide" data-ch="3">
   <div class="chips"><span>1 왜</span><span>2 언제</span><span class="on">3 무엇을·누구에게</span><span>4 얼마</span><span>5 실행</span></div>
   <div class="eyebrow">방향별 제안 예시</div>
-  <div class="s-title">네 방향 모두 <span class="hl">같은 틀</span>로 제안한다</div>
+  <div class="s-title">방향마다 문구는 다르지만, 제안은 <span class="hl">한 문장 + 친구 수 + 비용</span>으로 같다</div>
   <div class="grid g4" style="margin-top:28px">
-    <div class="pc"><div class="dir">1 지키기</div><div class="shop">홍대 피부과</div><div class="msg">"예약 알림톡이 작년 이맘때보다 64% 줄었어요. 채널 친구 2.0만 명에게 재예약 혜택을 보낼 수 있어요"</div><div class="ft"><span>친구 <b>20,493명</b></span><span>약 <b>31만 원</b></span></div><div class="ev">예약 완료 2.7만 건에서 1.0만 건으로</div></div>
+    <div class="pc"><div class="dir">1 지키기</div><div class="shop">홍대 피부과</div><div class="msg">"요즘 예약이 뜸하다면, 단골에게 먼저 연락해 보세요. 채널 친구 2.0만 명에게 재예약 안내를 보낼 수 있어요"</div><div class="ft"><span>친구 <b>20,493명</b></span><span>약 <b>31만 원</b></span></div><div class="ev">예약 완료 2.7만 건에서 1.0만 건으로</div></div>
     <div class="pc"><div class="dir">2 늘리기</div><div class="shop">어반스테이</div><div class="msg">"예약이 작년보다 8배 늘었어요. 채널 친구 2.7만 명에게 다음 시즌 예약 안내를 보낼 수 있어요"</div><div class="ft"><span>친구 <b>27,345명</b></span><span>약 <b>41만 원</b></span></div><div class="ev">예약 확정 0.6만 건에서 5.0만 건으로</div></div>
     <div class="pc"><div class="dir">3 깨우기</div><div class="shop">그릭데이</div><div class="msg">"쿠폰 만료 안내를 13.5만 건 보내셨어요. 채널 친구 2.7만 명에게 신메뉴 쿠폰을 버튼·이미지와 함께 보낼 수 있어요"</div><div class="ft"><span>친구 <b>26,756명</b></span><span>약 <b>40만 원</b></span></div><div class="ev">쿠폰 만료 6.9만 건에서 13.5만 건으로</div></div>
     <div class="pc"><div class="dir">4 틔우기</div><div class="shop">영천 골프장</div><div class="msg">"골프 예약을 시작하고 두 달 사이 친구가 360명 생겼어요. 시즌 그린피 안내를 보낼 수 있어요. 같은 그룹 포항CC는 매달 보내고 있어요"</div><div class="ft"><span>친구 <b>357명</b></span><span>약 <b>5천 원</b></span></div><div class="ev">예약 완료 알림톡 새로 시작</div></div>
@@ -789,10 +789,32 @@ tr[data-tip]:hover::after{left:auto;right:0}
   <div class="pg">E</div>
 </section>
 
+<!-- F 메가채널 확장 -->
+<section class="slide small" data-ch="" id="apxF">
+  <div class="eyebrow">부록 F · 확장안 <a class="back" onclick="go(1)">← 2페이지로</a></div>
+  <div class="s-title" style="font-size:26px">친구가 적은 가게는 <span class="hl">메가채널 친구</span>에게 보내자고 제안할 수도 있다</div>
+  <div class="sub" style="margin-top:6px">신호가 떴는데 모인 친구가 적으면, 가게 친구 대신 혜택 라운지 같은 메가채널 친구에게 쿠폰 묶음으로 보내자고 제안</div>
+  <table class="mat" style="margin-top:16px">
+    <thead><tr><th style="width:170px">항목</th><th style="width:420px">본안: 가게 친구에게</th><th>확장: 메가채널 친구에게</th></tr></thead>
+    <tbody>
+      <tr><td><b>언제·무엇을</b></td><td>신호로 시점을 고르고 초안을 제안</td><td>같음 (같은 신호 엔진, 같은 초안)</td></tr>
+      <tr><td><b>받는 사람</b></td><td>가게가 모은 채널 친구</td><td>메가채널 친구 (가게와 아직 관계 없는 손님)</td></tr>
+      <tr><td><b>누구의 광고인가</b></td><td>사장님 채널의 광고</td><td>카카오 채널을 빌려 쓰는 광고</td></tr>
+      <tr><td><b>가격·동의·책임</b></td><td>지금 채널메시지 그대로</td><td>새로 정해야 함 (단가, 수신 동의 범위, 노출 책임)</td></tr>
+      <tr><td><b>잘 맞는 가게</b></td><td>친구가 모여 있는 가게</td><td>친구가 적은 가게, 특히 틔우기 대상</td></tr>
+      <tr><td><b>관련 과제</b></td><td></td><td>혜택 라운지 쿠폰 묶음 메시지, 브랜드픽·혜택 라운지 이관 논의 (12월 결정)</td></tr>
+    </tbody>
+  </table>
+  <div class="bar">본안은 가게 친구에게 보내는 타이밍메시지. 메가채널은 같은 신호 엔진으로 받는 사람을 넓히는 확장안</div>
+  <div class="src">아이디어 단계. 친구가 적은 가게 규모는 아직 집계 안 함</div>
+  <div class="pg">F</div>
+</section>
+
 </div></div>
 <script>
 const S=[...document.querySelectorAll('.slide')];let cur=0;
 function fit(){const st=document.getElementById('stage');const k=Math.min(st.clientWidth/1300,st.clientHeight/740);document.getElementById('deck').style.transform='scale('+k+')'}
+function goF(){go(S.indexOf(document.getElementById('apxF')))}
 function goR(){go(S.indexOf(document.getElementById('apxR')))}
 function goApx(n){const i=S.indexOf(document.getElementById('apxB'));go(i+n)}
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('active',j===cur));history.replaceState(null,'','#p'+(cur+1))}
