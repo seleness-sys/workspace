@@ -61,6 +61,13 @@ th{text-align:left;font-weight:700;color:var(--ink2);font-size:12.5px;padding:9p
 td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
 tr.tot td{background:var(--soft);font-weight:700}
 td.r,th.r{text-align:right}
+.s12{margin-top:18px;font-size:13px}
+.s12 td{padding:7px 10px}
+.s12 td small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.s12 tr.grp td{background:#eef3fb;font-weight:700;color:var(--ink);border-bottom:1px solid #d5dff0}
+.s12 tr.grp td:nth-child(4){font-weight:500;color:var(--ink2)}
+.s12n{margin-top:10px;font-size:12.5px;color:var(--ink2)}
+
 td.hi{background:var(--yelsoft);font-weight:700}
 .small table{font-size:12px}.small td{padding:7px 8px}
 /* states flow */
@@ -309,7 +316,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     <div class="row"><div class="k"><span class="num">1</span>왜</div><div class="t">사장님은 가게가 변하는 순간에 대응하지 못한다</div><div class="d">손님이 줄 때 광고도 같이 줄이고, 늘 때는 붙잡지 못함</div></div>
     <div class="row"><div class="k"><span class="num">2</span>언제</div><div class="t">카카오는 그 순간을 다양한 신호로 찾을 수 있다</div><div class="d">알림톡이나 친구 수가 변하거나, 광고 보내는 횟수가 줄어든 가게는 그 뒤 광고가 크게 달라짐</div></div>
     <div class="row"><div class="k"><span class="num">3</span>어떻게</div><div class="t">보낼 메시지를 사장님에게 제안한다</div><div class="d">사장님은 초안을 보고 승인만 하면 됨<br><a class="back" style="margin-left:0" onclick="goMega()">친구가 적은 가게는 메가채널 친구로 넓히는 확장안도 (부록 G)</a></div></div>
-    <div class="row"><div class="k"><span class="num">4</span>얼마</div><div class="t">1년에 382억이 걸려 있다</div><div class="d">10%만 움직여도 38억</div></div>
+    <div class="row"><div class="k"><span class="num">4</span>얼마</div><div class="t">1년에 지킬 돈 53억, 더 끌어낼 돈 329억이 걸려 있다</div><div class="d">각각 10%만 움직여도 5.3억, 32.9억</div></div>
     <div class="row"><div class="k"><span class="num">5</span>검증</div><div class="t">사장님이 실제로 보내는지는 파일럿으로 확인한다</div><div class="d">일부 가게는 제안하지 않고 남겨 두고, 제안한 가게와 매출을 비교</div></div>
   </div>
   <div class="bar">제안은 해 봐야 안다. <b>제안 비용은 알림 한 통</b>이라, 신호가 뜨면 일단 제안하고 결과로 판단한다</div>
@@ -557,25 +564,22 @@ tr[data-tip]:hover::after{left:auto;right:0}
 <section class="slide" data-ch="4">
   <div class="chips"><span>1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span class="on">4 얼마</span><span>5 실행</span></div>
   <div class="eyebrow">얼마가 걸려 있나 · 1년</div>
-  <div class="s-title">신호가 가리키는 돈은 <span class="hl">382억</span>, 10%만 움직여도 38억</div>
-  <div style="display:grid;grid-template-columns:1fr 330px;gap:30px">
-    <table>
-      <thead><tr><th>방향</th><th class="r">제안 대상 (기준 달 1번)</th><th class="r">신호가 가리키는 돈</th><th class="r">10%를 움직이면</th><th>그러려면 더 움직여야 하는 곳</th></tr></thead>
-      <tbody>
-        <tr><td><b>1 지키기</b></td><td class="r">신호 가게</td><td class="r">53억</td><td class="r">5.3억</td><td>추가 감소의 10%를 막음</td></tr>
-        <tr><td><b>2 늘리기</b></td><td class="r">5,386곳</td><td class="r">192억</td><td class="r">19.2억</td><td>539곳 (지금 4,057곳의 13%)</td></tr>
-        <tr><td><b>3 깨우기</b> 멈춘 지 6개월+</td><td class="r">5,269곳</td><td class="r">10.2억</td><td class="r">1.0억</td><td>527곳 (지금의 29%)</td></tr>
-        <tr><td><b>3 깨우기</b><br>쉰 지 2에서 5개월</td><td class="r">2,290곳</td><td class="r">6.5억</td><td class="r">0.7억</td><td>229곳 (지금의 8%)</td></tr>
-        <tr><td><b>4 틔우기</b></td><td class="r">23,082곳</td><td class="r">120억</td><td class="r">12.0억</td><td>2,308곳 (지금 730곳의 3.2배)</td></tr>
-        <tr class="tot"><td>합계</td><td class="r">36,027곳 + 지키기</td><td class="r">382억</td><td class="r">38.2억</td><td></td></tr>
-      </tbody>
-    </table>
-    <div style="padding-top:26px">
-      <div class="stat"><div class="big">50억</div><div class="lb">신호 가게가 이미 저절로 더 만든 돈</div><div class="ds">제안 없이도 비슷한 가게보다 더 쓴 돈 (1년). 신호가 맞는 타이밍이라는 근거. 382억에는 넣지 않음</div></div>
-      <div class="dark" style="margin-top:22px"><div class="s">틔우기는 보수적으로</div><p>10%면 지금의 3.2배가 더 움직여야 하는 수준. <b>신호 2개 이상 3,984곳만 보면 판 20억, 10%면 2억</b></p></div>
-    </div>
-  </div>
-  <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 지키기는 "더 줄인 돈", 나머지는 "안 움직인 가게가 같은 칸의 움직인 가게만큼 썼다면 생겼을 돈". 10%는 가정 <a class="back" style="margin-left:6px" onclick="goCalc()">계산 방식 (부록 E)</a> <a class="back" style="margin-left:6px" onclick="goInd()">업종별 (부록 F)</a></div>
+  <div class="s-title">신호가 가리키는 돈: 지킬 돈 <span class="hl">53억</span>, 더 끌어낼 돈 <span class="hl">329억</span></div>
+  <table class="s12">
+    <thead><tr><th style="width:200px">방향</th><th class="r" style="width:100px">제안 대상<br>(기준 달 1번)</th><th class="r" style="width:80px">금액<br>(1년)</th><th>이 금액은</th><th class="r" style="width:150px">10%를 움직이면</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td>지킬 돈 · 줄어든 광고비</td><td class="r">10,776곳</td><td class="r">53억</td><td>미리 알렸다면 막을 수 있었던 돈</td><td class="r">5.3억</td></tr>
+      <tr><td><b>1 지키기</b></td><td class="r">10,776곳</td><td class="r">53억</td><td>신호 뜬 가게가 같은 칸의 신호 없는 가게보다 1년 동안 더 줄인 광고비</td><td class="r">5.3억<small>더 줄어든 몫의 10%를 막음</small></td></tr>
+      <tr class="grp"><td>더 끌어낼 돈 · 아직 안 쓴 광고비</td><td class="r">36,027곳</td><td class="r">329억</td><td>신호가 떴는데 안 움직인 가게가 움직였다면 생겼을 돈</td><td class="r">32.9억</td></tr>
+      <tr><td><b>2 늘리기</b></td><td class="r">5,386곳</td><td class="r">192억</td><td>신호가 떴는데 광고를 안 늘린 5,386곳이, 같은 칸에서 늘린 신호 가게 4,057곳만큼 늘렸다면 더 생겼을 광고비</td><td class="r">19.2억<small>539곳이 더 늘리면</small></td></tr>
+      <tr><td><b>3 깨우기</b><br>멈춘 지 6개월 이상</td><td class="r">5,269곳</td><td class="r">10.2억</td><td>신호가 떴는데 다시 안 보낸 5,269곳이, 같은 칸에서 다시 보낸 신호 가게만큼 썼다면 생겼을 광고비</td><td class="r">1.0억<small>527곳이 더 다시 보내면</small></td></tr>
+      <tr><td><b>3 깨우기</b><br>쉰 지 2에서 5개월</td><td class="r">2,290곳</td><td class="r">6.5억</td><td>신호가 떴는데 다시 안 보낸 2,290곳이, 같은 칸에서 다시 보낸 신호 가게만큼 썼다면 생겼을 광고비</td><td class="r">0.7억<small>229곳이 더 다시 보내면</small></td></tr>
+      <tr><td><b>4 틔우기</b></td><td class="r">23,082곳</td><td class="r">120억</td><td>신호가 떴는데 광고를 시작하지 않은 23,082곳이, 같은 칸에서 시작해 3개월 이상 이어간 신호 가게만큼 썼다면 생겼을 광고비</td><td class="r">12.0억<small>2,308곳이 더 시작하면</small></td></tr>
+      <tr class="tot"><td>전체</td><td class="r">46,803곳</td><td class="r">382억</td><td></td><td class="r">38.2억</td></tr>
+    </tbody>
+  </table>
+  <div class="s12n">틔우기 10%는 지금 시작해 이어가는 가게(730곳)의 3.2배가 더 움직여야 하는 수준. 신호 2개 이상 겹친 3,984곳만 보면 20억, 10%면 2억</div>
+  <div class="src">기준 달 7개 평균, 카비센 채널메시지 유상. 휴업·폐업, 모먼트 병행 제외. 같은 칸 = 발송 횟수·친구 수가 비슷한 가게. 신호 가게가 제안 없이 이미 더 쓴 돈은 넣지 않음. 10%는 가정 <a class="back" style="margin-left:6px" onclick="goCalc()">계산 방식 (부록 E)</a> <a class="back" style="margin-left:6px" onclick="goInd()">업종별 (부록 F)</a></div>
   <div class="pg">12</div>
 </section>
 
