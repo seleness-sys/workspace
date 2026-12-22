@@ -267,6 +267,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
 .kt .ktime{align-self:flex-end;font-size:9px;color:#7d7550;margin-left:2px}
 .gt{width:100%;border-collapse:collapse;font-size:12.5px}.gt th{font-size:11.5px;padding:5px 8px}.gt td{padding:2px 8px}#apxInd .bar{bottom:78px;font-size:15px;padding:12px 20px}.gt .pill{font-size:10px;padding:1px 6px;margin-left:4px}
 .gt .tipc{text-decoration:underline dotted #9aa3b2;text-underline-offset:3px}.gt [data-tip]:hover::after{left:auto;right:0;max-width:340px;font-weight:500}
+.exb{margin-top:14px;background:var(--soft);border-radius:10px;padding:10px 16px;font-size:13px;line-height:1.6;color:var(--ink2)}.exb b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -702,6 +703,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     <div class="ch">기준 정리</div>
     <div class="cline"><span class="ck">기간</span><span class="tl"><span class="tb ly">24-02·24-03<small>1년 전 같은 2개월</small></span><span class="vs">비교</span><span class="tb sg">25-02·25-03<small>신호 2개월</small></span><span class="ar">▶</span><span class="tb bm">25-04<small>기준 달</small></span><span class="tb rs">25-04부터 26-03까지<small>결과 1년</small></span></span><span class="cn">기준 달이 25-04일 때 예시</span></div>
     <div class="cline"><span class="ck">반복</span><span class="bms"><i>24-04</i><i>24-07</i><i>24-10</i><i>25-01</i><i>25-04</i><i>25-07</i><i>25-10</i></span><span class="cn">분기마다 기준 달 7개에서 각각 계산하고 평균. 한 시기에만 광고를 쉰 가게가 있어도 결과가 쏠리지 않음</span></div>
+    <div class="cline"><span class="ck">왜 2개월</span><span class="cn" style="margin:0;white-space:normal">지키기 검증에서 보내는 횟수 감소 배수가 1개월 1.59 · 2개월 1.51 · 3개월 1.44 · 6개월 1.12. 1개월은 명절 한 달에도 흔들려서, 배수가 거의 같은 2개월로 정함</span></div>
     <div class="cline"><span class="ck">남긴 신호</span><span class="cn" style="margin:0">평균 배수 1.2 이상 · 7번 중 6번 이상 배수 1 초과 · 기준 달마다 신호 뜬 가게 30곳 이상</span></div>
   </div>
   <div class="src">부록의 가게 수 = 신호가 뜬 가게, 기준 달 7개 평균. 휴업·폐업, 모먼트 병행 가게 제외. 칸 나누는 방식은 부록 E</div>
@@ -782,6 +784,11 @@ tr[data-tip]:hover::after{left:auto;right:0}
     </div>
     <div class="card"><h4>칸 (비슷한 가게 묶음)</h4>
       <p style="margin-top:10px">지키기·늘리기 (지금 보내는 가게): 직전 6개월 발송 횟수 4구간 × 친구 수 3구간 = 12칸<br>깨우기·틔우기 (지금 안 보내는 가게): 친구 수 3구간 = 3칸</p>
+      <div class="exb"><b>예: 기준 달 24-04, 바스버거 (수제버거집, 지키기)</b><br>
+      · 신호: 포인트 적립 알림톡 23-02·03 4.4만 건, 24-02·03 1.6만 건 (64% 감소)<br>
+      · 결과: 광고비 23-04에서 24-03까지 221만 원, 24-04에서 25-03까지 0원<br>
+      · 칸: 23-10에서 24-03까지 보낸 횟수 × 24-03 말 친구 수<br>
+      · 배수: 같은 칸에서 신호 뜬 가게가 광고를 줄인 비율 ÷ 신호 없는 가게가 줄인 비율</div>
     </div>
   </div>
   <div class="steps" style="margin-top:20px">
