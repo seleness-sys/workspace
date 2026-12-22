@@ -61,6 +61,9 @@ th{text-align:left;font-weight:700;color:var(--ink2);font-size:12.5px;padding:9p
 td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
 tr.tot td{background:var(--soft);font-weight:700}
 td.r,th.r{text-align:right}
+.chg{display:inline-block;min-width:58px;font-weight:700;font-size:11.5px;margin-right:6px}
+.chg.dn{color:#d6453d}.chg.up{color:#1f7a4d}.chg.nw{color:#2f6fde}.chg.zr{color:var(--mute)}
+
 .s12{margin-top:18px;font-size:13px}
 .s12 td{padding:7px 10px}
 .s12 td small{display:block;font-size:11px;color:var(--mute);font-weight:400}
@@ -617,19 +620,19 @@ tr[data-tip]:hover::after{left:auto;right:0}
   <table>
     <thead><tr><th>방향</th><th>가게</th><th>채널 (ID)</th><th>기준 달</th><th>무엇이 변했나 (알림톡, 2개월 vs 작년)</th><th>그 뒤 광고 (전 1년, 후 1년)</th><th>신호</th></tr></thead>
     <tbody>
-      <tr><td>지키기</td><td>홍대 피부과</td><td>쁨글로벌의원홍대 (250430579)</td><td>25-07</td><td>예약 완료 2.7만에서 1.0만</td><td>1,146만에서 62만</td><td><span class="pill ok">맞음</span></td></tr>
-      <tr><td>지키기</td><td>수제버거집</td><td>바스버거 (359077504)</td><td>24-04</td><td>포인트 적립 4.4만에서 1.6만</td><td>221만에서 0</td><td><span class="pill ok">맞음</span></td></tr>
-      <tr><td>지키기</td><td>동네 카페</td><td>몬스터커피 (345237512)</td><td>25-01</td><td>포인트 적립 23.5만에서 0.8만</td><td>186만에서 194만</td><td><span class="pill no">잘못 잡힘</span></td></tr>
-      <tr><td>지키기</td><td>신사 피부과</td><td>신사상상의원 (163572173)</td><td>24-04</td><td>예약 완료 3.1만에서 1.4만</td><td>1,627만에서 2,589만</td><td><span class="pill no">잘못 잡힘</span></td></tr>
-      <tr><td>늘리기</td><td>숙박 브랜드</td><td>어반스테이 (353102685)</td><td>24-10</td><td>예약 완료 0.6만에서 5.0만</td><td>295만에서 2,649만</td><td><span class="pill ok">맞음</span></td></tr>
-      <tr><td>늘리기</td><td>식단 도시락</td><td>잇더핏 (350903994)</td><td>25-04</td><td>쿠폰·적립금 소멸 0.7만에서 13.1만</td><td>791만에서 1,997만</td><td><span class="pill ok">맞음</span></td></tr>
-      <tr><td>늘리기</td><td>피부관리</td><td>식스킨 (413857662)</td><td>25-10</td><td>쿠폰 소멸 139건에서 6.9만</td><td>492만에서 20만</td><td><span class="pill wait">제안 대상</span></td></tr>
-      <tr><td>깨우기</td><td>요거트 카페</td><td>그릭데이 (211865107)</td><td>25-01</td><td>쿠폰 소멸 6.9만에서 13.5만</td><td>0에서 1,026만</td><td><span class="pill ok">맞음</span></td></tr>
-      <tr><td>깨우기</td><td>피부관리</td><td>레놉티 (378418168)</td><td>25-04</td><td>쿠폰 소멸 0.3만에서 6.6만</td><td>10만에서 0</td><td><span class="pill wait">제안 대상</span></td></tr>
-      <tr><td>틔우기</td><td>포항 골프장</td><td>오션힐스포항CC (426405431)</td><td>25-07</td><td>예약 완료 새로 시작, 2.1만</td><td>12개월 매달, 176만</td><td><span class="pill ok">맞음</span></td></tr>
-      <tr><td>틔우기</td><td>영천 골프장</td><td>오션힐스영천CC (426405536)</td><td>25-07</td><td>예약 완료 새로 시작, 1.2만</td><td>0</td><td><span class="pill wait">제안 대상</span></td></tr>
-      <tr><td>틔우기</td><td>전시 공간</td><td>그라운드시소 (334481154)</td><td>24-04</td><td>웨이팅 0.2만에서 1.4만</td><td>7개월 발송, 483만</td><td><span class="pill ok">맞음</span></td></tr>
-      <tr><td>틔우기</td><td>강남 한식당</td><td>밀화 강남점 (287097280)</td><td>25-01</td><td>웨이팅 새로 시작, 0.6만</td><td>0</td><td><span class="pill wait">제안 대상</span></td></tr>
+      <tr><td>지키기</td><td>홍대 피부과</td><td>쁨글로벌의원홍대 (250430579)</td><td>25-07</td><td><span class="chg dn">▼ 63%</span>예약 완료 2.7만에서 1.0만</td><td><span class="chg dn">▼ 95%</span>1,146만에서 62만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>지키기</td><td>수제버거집</td><td>바스버거 (359077504)</td><td>24-04</td><td><span class="chg dn">▼ 64%</span>포인트 적립 4.4만에서 1.6만</td><td><span class="chg dn">▼ 100%</span>221만에서 0</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>지키기</td><td>동네 카페</td><td>몬스터커피 (345237512)</td><td>25-01</td><td><span class="chg dn">▼ 97%</span>포인트 적립 23.5만에서 0.8만</td><td><span class="chg up">▲ 4%</span>186만에서 194만</td><td><span class="pill no">잘못 잡힘</span></td></tr>
+      <tr><td>지키기</td><td>신사 피부과</td><td>신사상상의원 (163572173)</td><td>24-04</td><td><span class="chg dn">▼ 55%</span>예약 완료 3.1만에서 1.4만</td><td><span class="chg up">▲ 1.6배</span>1,627만에서 2,589만</td><td><span class="pill no">잘못 잡힘</span></td></tr>
+      <tr><td>늘리기</td><td>숙박 브랜드</td><td>어반스테이 (353102685)</td><td>24-10</td><td><span class="chg up">▲ 8.3배</span>예약 완료 0.6만에서 5.0만</td><td><span class="chg up">▲ 9.0배</span>295만에서 2,649만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>늘리기</td><td>식단 도시락</td><td>잇더핏 (350903994)</td><td>25-04</td><td><span class="chg up">▲ 19배</span>쿠폰·적립금 소멸 0.7만에서 13.1만</td><td><span class="chg up">▲ 2.5배</span>791만에서 1,997만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>늘리기</td><td>피부관리</td><td>식스킨 (413857662)</td><td>25-10</td><td><span class="chg up">▲ 약 500배</span>쿠폰 소멸 139건에서 6.9만</td><td><span class="chg dn">▼ 96%</span>492만에서 20만</td><td><span class="pill wait">제안 대상</span></td></tr>
+      <tr><td>깨우기</td><td>요거트 카페</td><td>그릭데이 (211865107)</td><td>25-01</td><td><span class="chg up">▲ 2.0배</span>쿠폰 소멸 6.9만에서 13.5만</td><td><span class="chg nw">다시 시작</span>0에서 1,026만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>깨우기</td><td>피부관리</td><td>레놉티 (378418168)</td><td>25-04</td><td><span class="chg up">▲ 22배</span>쿠폰 소멸 0.3만에서 6.6만</td><td><span class="chg dn">▼ 100%</span>10만에서 0</td><td><span class="pill wait">제안 대상</span></td></tr>
+      <tr><td>틔우기</td><td>포항 골프장</td><td>오션힐스포항CC (426405431)</td><td>25-07</td><td><span class="chg nw">새로 시작</span>예약 완료 새로 시작, 2.1만</td><td><span class="chg nw">새로 시작</span>12개월 매달, 176만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>틔우기</td><td>영천 골프장</td><td>오션힐스영천CC (426405536)</td><td>25-07</td><td><span class="chg nw">새로 시작</span>예약 완료 새로 시작, 1.2만</td><td><span class="chg zr">변화 없음</span>0</td><td><span class="pill wait">제안 대상</span></td></tr>
+      <tr><td>틔우기</td><td>전시 공간</td><td>그라운드시소 (334481154)</td><td>24-04</td><td><span class="chg up">▲ 7배</span>웨이팅 0.2만에서 1.4만</td><td><span class="chg nw">새로 시작</span>7개월 발송, 483만</td><td><span class="pill ok">맞음</span></td></tr>
+      <tr><td>틔우기</td><td>강남 한식당</td><td>밀화 강남점 (287097280)</td><td>25-01</td><td><span class="chg nw">새로 시작</span>웨이팅 새로 시작, 0.6만</td><td><span class="chg zr">변화 없음</span>0</td><td><span class="pill wait">제안 대상</span></td></tr>
     </tbody>
   </table>
   <div class="note">고른 기준: 동네 가게 업종, 전 1년 광고 100만 원에서 3,000만 원, 변화가 큰 순. 대표값이 아니라 실제로 있었던 일. 잘못 잡힌 2곳: 장사는 그대로인데 알림톡 숫자만 줄어 신호로 잡힘. 동네 카페는 포인트 서비스가 적립 알림을 거의 끊었고, 신사 피부과는 예약 안내 템플릿이 다른 종류로 바뀜(예약 알림톡 합계는 오히려 늘어남). 장사가 그대로라 광고도 줄지 않음. 13곳 모두 26-12-14 기준 영업 중</div>
