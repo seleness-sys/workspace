@@ -368,7 +368,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     </div>
   </div>
   <div class="bar">포항은 알아서 시작했고 영천은 아직이다. <b>영천 같은 가게에 그 타이밍에 말을 거는 것</b>이 타이밍메시지</div>
-  <div class="src">알림톡: 기준 달 직전 2개월 vs 작년 같은 2개월 · 광고: 카비센 채널메시지 유상, 기준 달 전 1년 vs 후 1년 · 13곳 전체는 부록 A</div>
+  <div class="src">알림톡: 기준 달 직전 2개월 vs 작년 같은 2개월 · 광고: 카비센 채널메시지 유상, 기준 달 전 1년 vs 후 1년 <a class="back" style="margin-left:6px" onclick="goCases()">13곳 전체 (부록 A)</a></div>
   <div class="pg">3</div>
 </section>
 
@@ -611,8 +611,8 @@ tr[data-tip]:hover::after{left:auto;right:0}
 </section>
 
 <!-- A 사례 13곳 -->
-<section class="slide small" data-ch="">
-  <div class="eyebrow">부록 A · 사례 13곳</div>
+<section class="slide small" data-ch="" id="apxCases">
+  <div class="eyebrow">부록 A · 사례 13곳 <a class="back" onclick="go(2)">← 3페이지로</a></div>
   <div class="s-title" style="font-size:26px">신호가 맞은 곳 7, 잘못 잡힌 곳 2, 아직 안 움직인 곳 4</div>
   <table>
     <thead><tr><th>방향</th><th>가게</th><th>채널 (ID)</th><th>기준 달</th><th>무엇이 변했나 (알림톡, 2개월 vs 작년)</th><th>그 뒤 광고 (전 1년, 후 1년)</th><th>신호</th></tr></thead>
@@ -848,6 +848,7 @@ function goBen(){go(S.indexOf(document.getElementById('apxBen')))}
 function goMega(){go(S.indexOf(document.getElementById('apxMega')))}
 function goInd(){go(S.indexOf(document.getElementById('apxInd')))}
 function goR(){go(S.indexOf(document.getElementById('apxR')))}
+function goCases(){go(S.indexOf(document.getElementById('apxCases')))}
 function goApx(n){const i=S.indexOf(document.getElementById('apxB'));go(i+n)}
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('active',j===cur));history.replaceState(null,'','#p'+(cur+1))}
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
