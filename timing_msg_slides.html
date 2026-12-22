@@ -61,6 +61,11 @@ th{text-align:left;font-weight:700;color:var(--ink2);font-size:12.5px;padding:9p
 td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
 tr.tot td{background:var(--soft);font-weight:700}
 td.r,th.r{text-align:right}
+.seg{margin-top:16px;font-size:12.5px}
+.seg td,.seg th{padding:6px 9px}
+.seg td[rowspan]{vertical-align:middle;background:#fafbfc;border-right:1px solid var(--line)}
+.seg tr.hl1 td:not([rowspan]){background:var(--yelsoft)}
+
 .chg{display:inline-block;min-width:58px;font-weight:700;font-size:11.5px;margin-right:6px}
 .chg.dn{color:#d6453d}.chg.up{color:#2f6fde}.chg.nw{color:#555b66}.chg.zr{color:var(--mute)}
 
@@ -393,7 +398,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
   </div>
   <div class="tnote">질문 두 개로 모든 가게가 이 네 상태 중 하나에 들어감. 고객 생애주기의 시작(틔우기), 성장(늘리기), 유지(지키기), 복귀(깨우기)와 같은 틀</div>
   <div class="bar">공통점: 사장님은 <b>지금이 보낼 때인지 모른다</b>. 카카오는 데이터로 그 순간을 볼 수 있다</div>
-  <div class="src">26-10 기준, 카비센 채널메시지. 보내는 중 = 최근 2개월 안에 보냄, 쉬는 중 = 2개월에서 5개월 안 보냄, 멈춤 = 6개월 이상. 모먼트 병행 3,005채널 제외</div>
+  <div class="src">26-10 기준, 카비센 채널메시지. 보내는 중 = 최근 2개월 안에 보냄, 쉬는 중 = 2개월에서 5개월 안 보냄, 멈춤 = 6개월 이상. 모먼트 병행 3,005채널 제외 <a class="back" style="margin-left:6px" onclick="goSeg()">광고주 나눠 보기 (부록 A-2)</a></div>
   <div class="pg">4</div>
 </section>
 
@@ -639,6 +644,30 @@ tr[data-tip]:hover::after{left:auto;right:0}
   <div class="pg">A</div>
 </section>
 
+<!-- A-2 광고주 나눠 보기 -->
+<section class="slide small" data-ch="" id="apxSeg">
+  <div class="eyebrow">부록 A-2 · 광고주 나눠 보기 <a class="back" onclick="go(3)">← 4페이지로</a></div>
+  <div class="s-title" style="font-size:26px">카카오채널 매출은 <span class="hl">꾸준히 보내는 가게</span>가 만든다: 정기 2.1만 곳이 매출 80%</div>
+  <table class="seg">
+    <thead><tr><th>보낸 적</th><th>마지막 발송</th><th>보낸 달 비율 · 친구</th><th>구분</th><th class="r">채널</th><th class="r">매출 (1년)</th><th class="r">매출 비중</th><th>방향</th></tr></thead>
+    <tbody>
+      <tr class="hl1"><td rowspan="4">있음</td><td rowspan="2">최근 2개월 안</td><td>보낸 달 80% 이상</td><td><b>1 정기</b></td><td class="r">20,921</td><td class="r">650억</td><td class="r"><b>80.5%</b></td><td rowspan="2">지키기 · 늘리기</td></tr>
+      <tr><td>80% 미만, 또는 보낸 기간 1에서 2개월</td><td><b>2 가끔</b></td><td class="r">21,970</td><td class="r">102억</td><td class="r">12.6%</td></tr>
+      <tr><td>2에서 5개월 전</td><td></td><td><b>3 쉬는 중</b></td><td class="r">15,325</td><td class="r">39억</td><td class="r">4.8%</td><td rowspan="2">깨우기</td></tr>
+      <tr><td>6개월 이상 전</td><td></td><td><b>4 멈춤</b></td><td class="r">142,491</td><td class="r">16억</td><td class="r">2.0%</td></tr>
+      <tr><td rowspan="2">없음</td><td></td><td>친구 30명 이상</td><td><b>5 안 보냄 · 친구 있음</b></td><td class="r">328,663</td><td class="r">0</td><td class="r">0%</td><td rowspan="2">틔우기</td></tr>
+      <tr><td></td><td>친구 30명 미만</td><td><b>6 안 보냄 · 친구 없음</b></td><td class="r">1,145,463</td><td class="r">0</td><td class="r">0%</td></tr>
+      <tr class="tot"><td>합계</td><td></td><td></td><td></td><td class="r">1,674,833</td><td class="r">808억</td><td class="r">100%</td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="grid g2" style="gap:18px;margin-top:16px">
+    <div class="card"><h4 style="font-size:15px">꾸준한 가게가 먹여 살린다</h4><p>정기는 전체 채널의 1.2%인데 매출의 80.5%<br>꾸준한 채널 약 1.5만 곳이 늘 머물고, 매달 약 950곳이 새로 들어오고 빠져나감<br>그래서 꾸준한 가게가 빠지지 않게 하고(지키기), 꾸준한 가게를 늘리는(늘리기·깨우기·틔우기) 것이 매출에 직결</p></div>
+    <div class="card"><h4 style="font-size:15px">나눈 기준과 근거</h4><p>최근 2개월: 매달 보내던 가게도 한 달 쉬면 61%가 돌아오지만, 두 달 쉬면 32%<br>6개월: 쉰 지 6개월부터 다음 달 발송 확률이 5%에서 8%로 바닥<br>80%: 한 달 쉰 뒤 돌아오는 비율이 80%부터 더 오르지 않음<br>친구 30명: 처음 보낸 뒤 이어 보내는 비율이 30명부터 약 40%로 평평</p></div>
+  </div>
+  <div class="src">카비센 채널 167.5만 (삭제, 인하우스·카카오·모먼트 채널 제외). 발송 이력 24-11부터 26-10까지, 매출 25-11부터 26-10까지 유상. 보낸 달 비율 = 첫 발송부터 마지막 발송 사이에 보낸 달의 비율</div>
+  <div class="pg">A-2</div>
+</section>
+
 <!-- B 신호 목록 -->
 <section class="slide small" data-ch="" id="apxR">
   <div class="eyebrow">부록 B-0 · 신호 읽는 법 <a class="back" onclick="go(4)">← 5장으로</a></div>
@@ -851,6 +880,7 @@ function goBen(){go(S.indexOf(document.getElementById('apxBen')))}
 function goMega(){go(S.indexOf(document.getElementById('apxMega')))}
 function goInd(){go(S.indexOf(document.getElementById('apxInd')))}
 function goR(){go(S.indexOf(document.getElementById('apxR')))}
+function goSeg(){go(S.indexOf(document.getElementById('apxSeg')))}
 function goCases(){go(S.indexOf(document.getElementById('apxCases')))}
 function goApx(n){const i=S.indexOf(document.getElementById('apxB'));go(i+n)}
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('active',j===cur));history.replaceState(null,'','#p'+(cur+1))}
