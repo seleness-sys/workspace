@@ -286,6 +286,49 @@ tr[data-tip]:hover::after{left:auto;right:0}
 .gt{width:100%;border-collapse:collapse;font-size:12.5px}.gt th{font-size:11.5px;padding:5px 8px}.gt td{padding:2px 8px}#apxInd .bar{bottom:78px;font-size:15px;padding:12px 20px}.gt .pill{font-size:10px;padding:1px 6px;margin-left:4px}
 .gt .tipc{text-decoration:underline dotted #9aa3b2;text-underline-offset:3px}.gt [data-tip]:hover::after{left:auto;right:0;max-width:340px;font-weight:500}
 .exb{margin-top:14px;background:var(--soft);border-radius:10px;padding:10px 16px;font-size:13px;line-height:1.6;color:var(--ink2)}.exb b{color:var(--ink)}
+
+.mg{margin-top:18px}
+.mg-flow{display:flex;align-items:stretch;gap:0}
+.mg-step{flex:1;background:#f4f6f9;border-radius:12px;padding:12px 16px}
+.mg-step.mg-q{background:#fff7d6;border:1.5px solid #f0d46b}
+.mg-n{display:inline-block;width:22px;height:22px;border-radius:50%;background:#1f2329;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:22px;margin-bottom:6px}
+.mg-h{font-size:16px;font-weight:700;color:#1f2329}
+.mg-d{font-size:13px;color:#5b6370;margin-top:3px}
+.mg-arr{width:34px;position:relative}
+.mg-arr:after{content:"";position:absolute;left:9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:12px solid #b8c0cc}
+.mg-lanes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;position:relative}
+.mg-lane{border:1.5px solid #dfe3ea;border-radius:14px;padding:14px 18px;background:#fff}
+.mg-lane.mg-ext{border-color:#3d6ef5;background:#f5f8ff}
+.mg-tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef0f4;color:#5b6370}
+.mg-ext .mg-tag{background:#3d6ef5;color:#fff}
+.mg-who{display:flex;align-items:center;gap:12px;margin:10px 0 6px;font-size:15px;color:#1f2329;line-height:1.4}
+.mg-ic{flex:none;width:52px;height:52px;border-radius:50%;background:#e9ecf1;color:#5b6370;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.mg-ic.mg-big{width:64px;height:64px;background:#3d6ef5;color:#fff}
+.mg-lane ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#3c4350;line-height:1.65}
+.mg-todo{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
+.mg-tl{font-weight:700;color:#1f2329;margin-right:2px}
+.mg-chip{padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #c9d3ea;color:#3d6ef5;font-weight:600}
+.mg-rel{color:#7a8290;margin-left:8px}
+
+.mg-br{display:grid;grid-template-columns:1fr 1fr;gap:18px;height:26px;margin-top:4px;position:relative}
+.mg-br:before{content:"";position:absolute;left:25%;right:25%;top:0;height:13px;border:2px solid #b8c0cc;border-bottom:none;border-radius:10px 10px 0 0}
+.mg-br span{position:relative;top:0;justify-self:center;font-size:12px;font-weight:700;color:#5b6370;background:#fff;padding:0 6px;margin-top:4px;z-index:1}
+.mg-br span:last-child{color:#3d6ef5}
+.mg-lanes{margin-top:0}
+.mg-lane{display:grid;grid-template-columns:1fr 250px;grid-template-rows:auto auto 1fr;column-gap:16px}
+.mg-lane .mg-tag{grid-column:1}.mg-lane .mg-who{grid-column:1}.mg-lane ul{grid-column:1}
+.mg-msg{grid-column:2;grid-row:1/4;align-self:center;background:#fff;border:1px solid #dfe3ea;border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.mg-mh{font-size:12px;font-weight:700;color:#1f2329;margin-bottom:6px}
+.mg-row{font-size:12px;color:#5b6370;background:#f4f6f9;border-radius:6px;padding:5px 8px;margin-top:4px}
+.mg-row.mg-me{background:#fff3b8;color:#1f2329;font-weight:700}
+.mg-cap{font-size:11px;color:#7a8290;margin-top:6px;text-align:right}
+.mg-note{font-size:11px;color:#9aa3b2;text-align:right;margin-top:4px}
+.mg-who{font-size:16px}.mg-lane ul{font-size:14px}
+.mg-lane{padding:16px 18px}
+
+.mg-lane .mg-tag{justify-self:start}
+.mg-lane{grid-template-columns:1fr 230px;padding:20px 20px}
+.mg{margin-top:24px}.mg-lanes{gap:18px}.mg-todo{margin-top:18px}
 </style>
 </head>
 <body>
@@ -834,20 +877,34 @@ tr[data-tip]:hover::after{left:auto;right:0}
 <!-- G 메가채널 확장 -->
 <section class="slide small" data-ch="" id="apxMega">
   <div class="eyebrow">부록 G · 확장안 <a class="back" onclick="go(1)">← 2페이지로</a></div>
-  <div class="s-title" style="font-size:26px">친구가 적은 가게는 <span class="hl">메가채널 친구</span>에게 보내자고 제안할 수도 있다</div>
-  <div class="sub" style="margin-top:6px">신호가 떴는데 모인 친구가 적으면, 가게 친구 대신 혜택 라운지 같은 메가채널 친구에게 쿠폰 묶음으로 보내자고 제안</div>
-  <table class="mat" style="margin-top:16px">
-    <thead><tr><th style="width:170px">항목</th><th style="width:420px">본안: 가게 친구에게</th><th>확장: 메가채널 친구에게</th></tr></thead>
-    <tbody>
-      <tr><td><b>언제·무엇을</b></td><td>신호로 시점을 고르고 초안을 제안</td><td>같음 (같은 신호 엔진, 같은 초안)</td></tr>
-      <tr><td><b>받는 사람</b></td><td>가게가 모은 채널 친구</td><td>메가채널 친구 (가게와 아직 관계 없는 손님)</td></tr>
-      <tr><td><b>누구의 광고인가</b></td><td>사장님 채널의 광고</td><td>카카오 채널을 빌려 쓰는 광고</td></tr>
-      <tr><td><b>가격·동의·책임</b></td><td>지금 채널메시지 그대로</td><td>새로 정해야 함 (단가, 수신 동의 범위, 노출 책임)</td></tr>
-      <tr><td><b>잘 맞는 가게</b></td><td>친구가 모여 있는 가게</td><td>친구가 적은 가게, 특히 틔우기 대상</td></tr>
-      <tr><td><b>관련 과제</b></td><td></td><td>혜택 라운지 쿠폰 묶음 메시지, 브랜드픽·혜택 라운지 이관 논의 (12월 결정)</td></tr>
-    </tbody>
-  </table>
-  <div class="bar">본안은 가게 친구에게 보내는 타이밍메시지. 메가채널은 같은 신호 엔진으로 받는 사람을 넓히는 확장안</div>
+  <div class="s-title" style="font-size:26px">친구가 적어 보낼 곳이 없는 가게도, <span class="hl">메가채널 친구</span>에게 타이밍을 맞춰 보낸다</div>
+  <div class="mg">
+    <div class="mg-flow">
+      <div class="mg-step"><div class="mg-n">1</div><div class="mg-h">신호가 뜬다</div><div class="mg-d">예: 친구 30명 넘김, 주문 알림톡 증가</div></div>
+      <div class="mg-arr"></div>
+      <div class="mg-step"><div class="mg-n">2</div><div class="mg-h">초안을 만든다</div><div class="mg-d">쿠폰·혜택 중심 메시지</div></div>
+      <div class="mg-arr"></div>
+      <div class="mg-step mg-q"><div class="mg-n">3</div><div class="mg-h">가게 친구가 충분한가?</div><div class="mg-d">여기서 받는 사람이 갈림</div></div>
+    </div>
+    <div class="mg-br"><span>충분</span><span>적음</span></div>
+    <div class="mg-lanes">
+      <div class="mg-lane">
+        <div class="mg-tag">충분하면 · 본안</div>
+        <div class="mg-who"><div class="mg-ic">가게</div><div><b>가게 채널 친구</b>에게 보냄</div></div>
+        <div class="mg-msg"><div class="mg-mh">○○골프장</div><div class="mg-row mg-me">평일 그린피 1만원 할인 쿠폰</div><div class="mg-cap">친구 수만큼만 닿음</div></div>
+        <ul><li>사장님 채널의 광고</li><li>가격·동의·책임은 지금 채널메시지 그대로</li><li>잘 맞는 가게: 친구가 모여 있는 지키기·늘리기·깨우기 대상</li></ul>
+      </div>
+      <div class="mg-lane mg-ext">
+        <div class="mg-tag">적으면 · 확장안</div>
+        <div class="mg-who"><div class="mg-ic mg-big">메가<br>채널</div><div><b>메가채널 친구</b>에게<br>다른 가게 쿠폰과 묶어 보냄</div></div>
+        <div class="mg-msg"><div class="mg-mh">혜택 라운지 · 이번 주 근처 쿠폰</div><div class="mg-row">△△카페 음료 1+1</div><div class="mg-row mg-me">○○골프장 평일 그린피 1만원 할인</div><div class="mg-row">□□식당 2인 세트 할인</div><div class="mg-cap">메가채널 친구에게 한 번에 닿음</div></div>
+        <ul><li>혜택 라운지 같은 카카오 채널을 빌려 쓰는 광고</li><li>받는 사람은 가게와 아직 관계 없는 근처 손님</li><li>잘 맞는 가게: 친구가 적은 가게, 특히 틔우기 대상</li></ul>
+      </div>
+    </div>
+    <div class="mg-note">메시지는 예시</div>
+    <div class="mg-todo"><span class="mg-tl">확장안에서 새로 정할 것</span><span class="mg-chip">단가</span><span class="mg-chip">수신 동의 범위</span><span class="mg-chip">노출 책임</span><span class="mg-rel">관련 과제: 혜택 라운지 쿠폰 묶음 메시지, 브랜드픽·혜택 라운지 이관 논의(12월 결정)</span></div>
+  </div>
+  <div class="bar">신호와 초안은 같고, 받는 사람만 넓힌다. 친구가 없어서 타이밍을 놓치는 가게를 줄이는 것이 확장안의 목적</div>
   <div class="src">아이디어 단계. 친구가 적은 가게 규모는 아직 집계 안 함</div>
   <div class="pg">G</div>
 </section>
