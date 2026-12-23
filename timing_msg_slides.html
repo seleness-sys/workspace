@@ -968,7 +968,7 @@ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))
 addEventListener('resize',fit);fit();
 const m=location.hash.match(/#p(\d+)/);go(m?+m[1]-1:0);
 
-document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(!t)return;var s=t.closest('.slide')||document.body,r=t.getBoundingClientRect(),sr=s.getBoundingClientRect();t.classList.toggle('tipR',r.left+330>sr.right);t.classList.toggle('tipU',r.bottom+120>sr.bottom);});
+document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(!t)return;var s=t.closest('.slide')||document.body,r=t.getBoundingClientRect(),sr=s.getBoundingClientRect();var k=sr.width/(s.offsetWidth||sr.width)||1,R=Math.min(sr.right,innerWidth),B=Math.min(sr.bottom,innerHeight);t.classList.toggle('tipR',r.left+350*k>R);t.classList.toggle('tipU',r.bottom+130*k>B);});
 </script>
 </body>
 </html>
