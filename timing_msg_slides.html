@@ -348,6 +348,16 @@ tr[data-tip]:hover::after{left:auto;right:0}
 #apxMega .mg{margin-top:14px}#apxMega .mg-step{padding:9px 14px}#apxMega .mg-lane{padding:14px 18px}
 #apxMega .mg-who{margin:6px 0 4px}#apxMega .mg-add{margin-top:8px;padding:6px 12px}#apxMega .mg-todo{margin-top:10px}
 #apxMega .mg-note{margin-top:2px}
+
+.x2{width:100%;border-collapse:separate;border-spacing:6px;margin-top:4px}
+.x2 th{font-size:14px;font-weight:700;color:#5b6370;padding:6px 8px;text-align:center;background:none;border:none}
+.x2 tbody th{text-align:left;width:110px}
+.x2 td{background:#f4f6f9;border-radius:10px;text-align:center;font-size:22px;padding:14px 0;border:none}
+.x2 td.hit{background:#fff3b8}
+.x2r{font-size:13.5px;color:#3c4350;margin:8px 0 10px 6px}
+.x2k{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#3d6ef5;border-radius:999px;padding:1px 8px;margin-right:6px}
+.x2c{display:flex;flex-direction:column;gap:7px}
+.x2i{display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:start;font-size:14px;line-height:1.5;color:#1f2329;background:#fff;border:1px solid #e3e7ee;border-radius:10px;padding:8px 12px}
 </style>
 </head>
 <body>
@@ -390,7 +400,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
     <div class="row"><div class="k"><span class="num">2</span>언제</div><div class="t">카카오는 그 순간을 다양한 신호로 찾을 수 있다</div><div class="d">알림톡이나 친구 수가 변하거나, 광고 보내는 횟수가 줄어든 가게는 그 뒤 광고가 크게 달라짐</div></div>
     <div class="row"><div class="k"><span class="num">3</span>어떻게</div><div class="t">보낼 메시지를 사장님에게 제안한다</div><div class="d">사장님은 초안을 보고 승인만 하면 됨<br><a class="back" style="margin-left:0" onclick="goMega()">친구가 적은 가게는 메가채널 친구로 넓히는 확장안도 (부록 F)</a></div></div>
     <div class="row"><div class="k"><span class="num">4</span>얼마</div><div class="t">1년에 지킬 돈 53억, 더 끌어낼 돈 329억이 걸려 있다</div><div class="d">각각 10%만 움직여도 5.3억, 32.9억</div></div>
-    <div class="row"><div class="k"><span class="num">5</span>검증</div><div class="t">사장님이 실제로 보내는지는 파일럿으로 확인한다</div><div class="d">일부 가게는 제안하지 않고 남겨 두고, 제안한 가게와 매출을 비교</div></div>
+    <div class="row"><div class="k"><span class="num">5</span>검증</div><div class="t">사장님이 실제로 보내는지는 파일럿으로 확인한다</div><div class="d">신호 있는 가게와 없는 가게를 각각 제안함·안 함으로 나눠, 타이밍 덕인지 제안 덕인지까지 가림</div></div>
   </div>
   <div class="bar">제안은 해 봐야 안다. <b>제안 비용은 알림 한 통</b>이라, 신호가 뜨면 일단 제안하고 결과로 판단한다</div>
   <div class="pg">2</div>
@@ -659,20 +669,33 @@ tr[data-tip]:hover::after{left:auto;right:0}
 <section class="slide" data-ch="5">
   <div class="chips"><span>1 왜</span><span>2 언제</span><span>3 무엇을·누구에게</span><span>4 얼마</span><span class="on">5 실행</span></div>
   <div class="eyebrow">실행 계획</div>
-  <div class="s-title">제안한 가게와 안 한 가게를 비교해, <span class="hl">효과 있는 신호를 찾는다</span></div>
+  <div class="s-title">신호 있는 가게와 없는 가게 모두 나눠 제안해, <span class="hl">타이밍이 효과를 내는지</span> 확인한다</div>
   <div class="grid g2" style="grid-template-columns:1.1fr 1fr;gap:30px">
     <div>
-      <div class="steps">
-        <div class="step"><div class="ix">1</div><div><h5>신호 가게 고르기</h5><p>검증된 가게 신호로 방향별 대상을 뽑음. 신호가 겹친 가게부터</p></div></div>
-        <div class="step"><div class="ix">2</div><div><h5>일부는 제안하지 않고 남김</h5><p>같은 신호 가게를 나눠 비교군을 둠</p></div></div>
-        <div class="step"><div class="ix">3</div><div><h5>제안 발송</h5><p>왜 지금 + 모여 있는 친구 + 초안. 사장님 승인 후 발송</p></div></div>
-        <div class="step"><div class="ix">4</div><div><h5>비교하고 넓히거나 뺌</h5><p>제안한 가게와 안 한 가게의 발송·매출 비교. 몇 %가 움직이는지 여기서 확인</p></div></div>
+      <table class="x2">
+        <thead><tr><th></th><th>제안함</th><th>제안 안 함</th></tr></thead>
+        <tbody>
+          <tr><th>신호 있음</th><td class="hit"><b>A</b></td><td><b>B</b></td></tr>
+          <tr><th>신호 없음</th><td><b>C</b></td><td><b>D</b></td></tr>
+        </tbody>
+      </table>
+      <div class="x2r">
+        <div><span class="x2k">신호 있을 때 효과</span>A와 B의 차이<span class="x2k" style="margin-left:18px">신호 없을 때 효과</span>C와 D의 차이</div>
       </div>
+      <div class="x2c">
+        <div class="x2i"><span class="num">1</span><div><b>둘 다 비슷하게 큼</b>: 제안 자체가 효과. 초안을 붙인 정기 제안이 기본이 되고, 신호는 누구에게 먼저 보낼지 고르는 데 씀</div></div>
+        <div class="x2i"><span class="num">2</span><div><b>신호 있을 때가 뚜렷이 큼</b>: 타이밍이 효과를 냄. 신호 데이터가 핵심 레버</div></div>
+        <div class="x2i"><span class="num">3</span><div><b>둘 다 작음</b>: 제안만으로는 안 움직임. 혜택 같은 추가 레버가 필요</div></div>
+      </div>
+      <ul class="note" style="margin-top:12px">
+        <li>네 칸 모두 같은 일반 초안을 씀. 신호 맞춤 문구의 효과는 신호 있는 가게 안에서 따로 비교</li>
+        <li>신호 없는 가게는 원래 움직이는 비율이 낮음. 효과는 차이(%p)와 배수 둘 다 보고, 판정 기준은 시작 전에 정함</li>
+      </ul>
     </div>
     <div>
       <div style="font-size:15px;font-weight:800;margin-bottom:12px">함께 정할 것</div>
       <div class="rows" style="margin-top:0">
-        <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">1</span><div><div class="t" style="font-size:15px">어느 방향부터</div><div class="d">돈이 큰 늘리기, 확률 차이가 큰 틔우기, 위험을 막는 지키기</div></div></div>
+        <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">1</span><div><div class="t" style="font-size:15px">어느 방향부터</div><div class="d">돈이 큰 늘리기, 확률 차이가 큰 틔우기, 위험을 막는 지키기. 신호 있는 가게(A·B)가 적어 방향 하나부터</div></div></div>
         <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">2</span><div><div class="t" style="font-size:15px">신호 데이터 연결</div><div class="d">알림톡 템플릿·발송량, 친구추가 수, 발송·접속 이력</div></div></div>
         <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">3</span><div><div class="t" style="font-size:15px">제안을 어디에 띄울지</div><div class="d">파트너센터 알림, 사장님 대상 메시지 등</div></div></div>
         <div class="row" style="grid-template-columns:30px 1fr;padding:13px 16px"><span class="num">4</span><div><div class="t" style="font-size:15px">제안 문구와 광고 초안 만들기</div><div class="d">사장님께 보낼 제안 문구와 손님에게 보낼 광고 초안. 알림톡 종류 4개 × 방향 4개 = 16개 조합별 틀을 먼저 만들고, 가게 정보로 채움</div></div></div>
