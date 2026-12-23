@@ -329,6 +329,16 @@ tr[data-tip]:hover::after{left:auto;right:0}
 .mg-lane .mg-tag{justify-self:start}
 .mg-lane{grid-template-columns:1fr 230px;padding:20px 20px}
 .mg{margin-top:24px}.mg-lanes{gap:18px}.mg-todo{margin-top:18px}
+
+.mg-br{display:block;position:relative;height:46px;margin-top:0}
+.mg-br:before{display:none}
+.mg-br svg{position:absolute;inset:0 0 8px 0;width:100%;height:38px}
+.mg-ah{position:absolute;bottom:0;margin-left:-6px;border:6px solid transparent;border-top:9px solid #b8c0cc;border-bottom:0}
+.mg-ahb{border-top-color:#3d6ef5}
+.mg-br span{position:absolute;margin:0;padding:0 6px;background:#fff;font-size:12px;font-weight:700;transform:translateX(-50%)}
+.mg-bq{left:50%;top:6px;color:#7a8290}
+.mg-br .mg-bl{top:22px;margin-left:8px!important;background:transparent!important;transform:none!important;color:#5b6370}
+.mg-br .mg-blb{color:#3d6ef5}
 </style>
 </head>
 <body>
@@ -886,7 +896,7 @@ tr[data-tip]:hover::after{left:auto;right:0}
       <div class="mg-arr"></div>
       <div class="mg-step mg-q"><div class="mg-n">3</div><div class="mg-h">가게 친구가 충분한가?</div><div class="mg-d">여기서 받는 사람이 갈림</div></div>
     </div>
-    <div class="mg-br"><span>충분</span><span>적음</span></div>
+    <div class="mg-br"><svg viewBox="0 0 1000 44" preserveAspectRatio="none"><path d="M835 0 V16 M250 16 H835 M250 16 V36 M750 16 V36" stroke="#b8c0cc" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg><i class="mg-ah" style="left:25%"></i><i class="mg-ah mg-ahb" style="left:75%"></i><span class="mg-bl" style="left:25%">충분하면</span><span class="mg-bl mg-blb" style="left:75%">적으면</span></div>
     <div class="mg-lanes">
       <div class="mg-lane">
         <div class="mg-tag">충분하면 · 본안</div>
